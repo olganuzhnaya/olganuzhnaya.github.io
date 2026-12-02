@@ -1,5 +1,15 @@
 [
   {
+    "title": "Glamsterdam Hoodi Testnet Reschedule",
+    "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+    "published_at": "Tue, 01 Dec 2026 00:00:00 GMT",
+    "description": "Following its activation on Sepolia on October 6, the Glamsterdam network upgrade is now scheduled for the Hoodi testnet. Glamsterdam advances Ethereum's L1 scaling roadmap with enshrined proposer-builder separation, block-level access lists, and changes to gas pricing that better reflect the cost of execution and state growth. This upgrade...",
+    "category": "Protocol Announcements",
+    "image": "",
+    "source": "Ethereum Foundation",
+    "source_url": "https://blog.ethereum.org/en/feed.xml"
+  },
+  {
     "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
     "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
     "published_at": "Wed, 25 Nov 2026 00:00:00 GMT",
@@ -186,16 +196,6 @@
     "description": "We are pleased to share that pcaversaccio (pc) has joined the Ethereum Foundation Board. pc is a long time contributor to the Ethereum ecosystem, a co-founder and lead of SEAL 911, and has been a member of the EF's Silviculture Society, which provides informal counsel to EF aimed at...",
     "category": "Organizational",
     "image": "https://storage.googleapis.com/ethereum-hackmd/upload_1b9690e36ff9d806d7645288a806e10e.png",
-    "source": "Ethereum Foundation",
-    "source_url": "https://blog.ethereum.org/en/feed.xml"
-  },
-  {
-    "title": "Devcon 8 Tickets Are Live: Find Your Path to Mumbai",
-    "url": "https://blog.ethereum.org/en/2026/07/14/devcon8-tickets",
-    "published_at": "Tue, 14 Jul 2026 00:00:00 GMT",
-    "description": "Devcon 8 tickets are live! 🇮🇳 This November, the Ethereum community will gather in Mumbai for a more focused and intimate Devcon. Devcon gathers minds from across Ethereum and beyond: builders, researchers, maintainers, organizers, and anyone curious about the future of open technology. Across four days, you can...",
-    "category": "Events",
-    "image": "https://storage.googleapis.com/ethereum-hackmd/upload_8ecdef046d526e026f90ca3c38b34c2c.png",
     "source": "Ethereum Foundation",
     "source_url": "https://blog.ethereum.org/en/feed.xml"
   }
