@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exchange Continent | Crypto Atlas Ecosystem</title>
+<meta content="A research study of centralized and decentralized crypto-asset exchanges, market structure, order books, liquidity pools, custody, settlement, execution and risk." name="description"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../css/ecosystem.css" rel="stylesheet"/>
+<style>
+.exchange-table{width:100%;border-collapse:collapse;margin:18px 0;color:#d0dddd;font-size:14px}
+.exchange-table th,.exchange-table td{padding:12px;border:1px solid rgba(198,155,85,.45);text-align:left;vertical-align:top;line-height:1.65}
+.exchange-table th{color:#f2d49a;background:rgba(255,255,255,.06)}
+.exchange-scroll{overflow-x:auto}
+.exchange-note{margin:25px 0;padding:22px;border-left:3px solid #c69b55;background:rgba(255,255,255,.045)}
+.exchange-note h3{margin-top:0;color:#f2d49a}
+.exchange-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.exchange-meta span{padding:7px 11px;border:1px solid rgba(198,155,85,.4);font-size:11px;letter-spacing:.08em}
+.exchange-toc{margin:24px 0;padding:20px 24px;border:1px solid rgba(198,155,85,.35);background:rgba(255,255,255,.025)}
+.exchange-toc a,.exchange-sources a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.exchange-toc li,.exchange-sources li{margin:7px 0;line-height:1.6}
+.exchange-takeaways,.exchange-sources{margin-top:28px;padding-top:18px;border-top:1px solid rgba(198,155,85,.45)}
+.exchange-takeaways h3,.exchange-sources h3{color:#d6b775}
+.exchange-diagram{margin:22px 0;padding:18px;border:1px solid rgba(198,155,85,.35);background:rgba(255,255,255,.025);text-align:center;line-height:1.9}
+.exchange-diagram strong{color:#f2d49a}
+@media(max-width:700px){.exchange-table{font-size:12px}.exchange-table th,.exchange-table td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="ecosystem-header">
+<nav aria-label="Main navigation" class="ecosystem-nav">
+<a class="ecosystem-brand" href="../index.html">CRYPTO ATLAS</a>
+<div class="ecosystem-nav-links">
+<a href="../index.html">HOME</a><a href="../news.html">NEWS</a><a href="../education/index.html">EDUCATION</a><a href="index.html">ECOSYSTEM</a>
+</div>
+</nav>
+</header>
+<main class="blockchain-foundations-page">
+<section class="blockchain-foundations-intro">
+<p class="blockchain-foundations-label">CRYPTO ATLAS ECOSYSTEM · REGION 03</p>
+<h1>EXCHANGE CONTINENT</h1>
+<h2>How Digital Asset Markets Are Organised</h2>
+<p>Explore the systems that bring buyers, sellers, liquidity and blockchain-based trading together. Understand how centralized and decentralized exchanges differ in custody, order execution, settlement, market structure and risk.</p>
+<div class="blockchain-foundations-meta">
+<span>MARKET STRUCTURE</span><span>CENTRALIZED EXCHANGES</span><span>DECENTRALIZED EXCHANGES</span><span>LIQUIDITY &amp; EXECUTION</span>
+</div>
+</section>
+<section class="blockchain-foundations-section">
+<h2>INTRODUCTION</h2>
+<p>Digital assets do not trade in one universal marketplace. Trading takes place through different kinds of venues and service providers: centralized exchanges, decentralized exchange protocols, brokers, dealers, liquidity providers, aggregators and over-the-counter desks. These systems may all help users exchange assets, but they do not necessarily perform the same functions or expose users to the same risks.</p>
+<p>The most familiar distinction is between <strong>centralized exchanges (CEXs)</strong> and <strong>decentralized exchanges (DEXs)</strong>. A typical CEX is operated by an organisation that provides accounts, custody or asset administration, a trading engine and an internal record of customer balances and trades. A typical DEX uses smart contracts or other blockchain-based mechanisms to let users trade against on-chain liquidity or interact with a decentralised order book. These are broad patterns, not rigid definitions: real platforms can combine centralised and decentralised components.</p>
+<p>The important question is not simply whether a platform calls itself an exchange. It is: <em>Who controls the assets? Who receives and matches orders? Where is the trade recorded? Who settles it? Which components can change, pause or block the process?</em> Answering these questions reveals the actual market structure beneath the interface.</p>
+<div class="exchange-note">
+<h3>Four distinctions guide this research</h3>
+<p><strong>Trading interface ≠ trading venue.</strong> A website or app may route orders to a separate exchange, broker, pool or liquidity provider.</p>
+<p><strong>Order execution ≠ settlement.</strong> A trade can be matched or agreed before the resulting asset transfer is finally recorded.</p>
+<p><strong>Decentralised execution ≠ absence of intermediaries.</strong> A DEX may still depend on a hosted interface, wallet, RPC provider, oracle, relayer or governance process.</p>
+<p><strong>Transparency ≠ safety.</strong> Public transactions make some activity inspectable, but they do not eliminate smart-contract, economic, operational or user risks.</p>
+</div>
+</section>
+<nav aria-label="Research contents" class="exchange-toc">
+<h2>RESEARCH CONTENTS</h2>
+<ol>
+<li><a href="#section-01">Why Exchanges Exist</a></li>
+<li><a href="#section-02">What an Exchange Actually Does</a></li>
+<li><a href="#section-03">Centralized Exchanges: The CEX Model</a></li>
+<li><a href="#section-04">Order Books and Matching Engines</a></li>
+<li><a href="#section-05">Trade Execution, Clearing and Settlement</a></li>
+<li><a href="#section-06">Custody, Internal Ledgers and Proof of Reserves</a></li>
+<li><a href="#section-07">Decentralized Exchanges: The DEX Model</a></li>
+<li><a href="#section-08">Automated Market Makers and Liquidity Pools</a></li>
+<li><a href="#section-09">Concentrated Liquidity, Slippage and Price Impact</a></li>
+<li><a href="#section-10">Order-Book DEXs, Aggregators and Routing</a></li>
+<li><a href="#section-11">Market Quality: Liquidity, Spread and Price Discovery</a></li>
+<li><a href="#section-12">MEV, Transaction Ordering and Execution Risk</a></li>
+<li><a href="#section-13">Hybrid Models, Roles and Regulatory Boundaries</a></li>
+<li><a href="#section-14">Security, Operational and Market Risks</a></li>
+<li><a href="#section-15">How to Evaluate an Exchange or Trading Route</a></li>
+<li><a href="#section-16">Key Takeaways, Glossary and Research Sources</a></li>
+</ol>
+</nav>
+<div class="blockchain-foundations-content">
+<section class="blockchain-foundations-section" id="section-01"><h2>01. WHY EXCHANGES EXIST</h2>
+<p>Digital-asset markets are not a single venue. They are networks of trading venues, brokers, dealers, custodians, liquidity providers and technology operators. Their roles may overlap, but the legal and operational responsibilities are not interchangeable.</p>
+<p>The central research problem is <strong>market organisation</strong>: how trading interest reaches a venue, how prices are formed, which entity controls each stage, and where the resulting obligations are recorded. The same asset can be traded through an order book, an automated market maker, a broker's routed order or a privately negotiated over-the-counter transaction.</p>
+<p>These arrangements shape access, transparency, execution quality and the concentration of operational power. A platform's name or user interface does not reveal its full structure; the relevant evidence is found in its rulebook, service terms, technical design and actual order flow.</p>
+<div class="exchange-note"><h3>Read the market as a chain of responsibilities</h3><p>Identify who receives the instruction, who determines the price, who executes the trade, who safeguards assets, who records the obligations and who can intervene when something fails. This functional approach is more informative than relying on labels such as “exchange”, “broker” or “decentralised”. For a beginner-level introduction to exchange terminology, see <a href="../education/what-is-a-crypto-exchange.html">What Is a Crypto Exchange?</a></p></div>
+</section>
+<section class="blockchain-foundations-section" id="section-02"><h2>02. WHAT AN EXCHANGE ACTUALLY DOES</h2>
+<p>A trading service can be decomposed into operational functions. The table distinguishes the functions that may be combined inside one company or distributed among independent entities and software protocols.</p>
+<div class="exchange-scroll"><table class="exchange-table"><thead><tr><th>Function</th><th>Operational responsibility</th><th>Illustrative implementation</th></tr></thead><tbody>
+<tr><td>Order reception</td><td>Accepting and validating a client instruction, including its parameters and permissions.</td><td>Exchange gateway, broker API or smart-contract router.</td></tr>
+<tr><td>Matching or pricing</td><td>Determining which interest can interact and on what terms.</td><td>Matching engine, dealer quote or AMM pricing curve.</td></tr>
+<tr><td>Execution</td><td>Applying the venue's rules to create a trade or swap.</td><td>Engine match or contract call.</td></tr>
+<tr><td>Custody</td><td>Controlling assets or the keys and legal arrangements needed to transfer them.</td><td>Custodian wallet, exchange-controlled wallet or user-controlled wallet.</td></tr>
+<tr><td>Clearing and settlement</td><td>Calculating obligations between parties and completing the required transfers or accounting entries.</td><td>Internal netting and ledger entries, or blockchain settlement.</td></tr>
+<tr><td>Routing</td><td>Selecting and connecting one or more venues or liquidity sources.</td><td>Broker router, DEX aggregator or solver network.</td></tr>
+</tbody></table></div>
+<p>One provider may perform several functions, creating operational efficiencies but also potential conflicts of interest and concentration risk. Alternatively, a user-facing service may depend on a chain of separate providers, each responsible for only one part of the transaction.</p>
+<p>Regulatory classification follows the activity actually performed, not simply the label displayed to customers. Under the EU's MiCA framework, for example, operation of a trading platform, exchange services and reception or transmission of orders are separately described crypto-asset services. The applicable classification depends on the facts, service design and jurisdiction.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-03">
+<h2>03. CENTRALIZED EXCHANGES: THE CEX MODEL</h2>
+<p>A <strong>centralized exchange</strong> is operated by a company or other central organisation that manages the trading environment. In a common custodial model, users deposit crypto-assets into wallets controlled by the platform. The platform then records customer balances in its own internal accounting system and allows users to trade against other participants through its matching infrastructure.</p>
+<p>When a user places an order, the platform's systems receive and process the instruction. If it matches another order, the exchange updates the relevant customer balances in its internal ledger. The trade may not create an individual blockchain transaction at that moment. On-chain transactions are commonly used when assets enter or leave the platform, while many trades between customers are recorded in the platform's own books.</p>
+<div class="exchange-diagram"><strong>USER DEPOSIT</strong><br/>Blockchain transaction to an exchange-controlled address<br/>↓<br/><strong>EXCHANGE ACCOUNT &amp; INTERNAL LEDGER</strong><br/>Orders are matched and customer balances are updated<br/>↓<br/><strong>USER WITHDRAWAL</strong><br/>Blockchain transaction sends assets to an external wallet</div>
+<p>This arrangement can support fast trading because every matched trade does not need to wait for blockchain confirmation. It can also make frequent small trades operationally cheaper than submitting each trade as an on-chain transaction. The trade-off is that users rely on the platform's custody, accounting, security, governance and ability to honour withdrawals.</p>
+<p>Not every CEX uses an identical custody or execution design. Some offer segregated custody options, third-party custody, brokered execution, internal conversion services or non-custodial products alongside custodial trading. The exact arrangement must be assessed service by service.</p>
+<div class="exchange-note"><h3>Centralisation is a bundle of control points</h3>
+<p>Ask who controls customer assets, who can change account balances, who operates the matching engine, who can suspend withdrawals, who controls listing decisions and who is responsible for resolving disputes. These powers may sit with one organisation or be divided among related entities and providers.</p>
+</div>
+</section>
+<section class="blockchain-foundations-section" id="section-04"><h2>04. ORDER BOOKS AND MATCHING ENGINES</h2>
+<p>For an order-book venue, the matching engine is the rule-enforcement component that converts compatible orders into executions. Its behaviour is determined by the venue's market rules and software implementation, not merely by the visual order-book display.</p>
+<h3>Priority rules and matching policy</h3>
+<p>Price-time priority is a common design: orders offering a better price are considered first, and orders at the same price are commonly ranked by time of arrival. Other venues may apply pro-rata allocation, auctions, designated market-maker arrangements or combinations of rules. The rulebook determines how competing orders are treated.</p>
+<p>Implementation details matter. Exchanges may define how order amendments affect queue position, how partial fills are handled, which order types interact, how self-trading is prevented and what happens during volatility controls or trading halts. Two venues displaying similar prices can therefore produce different execution outcomes.</p>
+<h3>Latency, fairness and operational control</h3>
+<p>Matching systems process a stream of events: new orders, cancellations, amendments, executions and risk checks. Differences in network access, system design and queue placement can affect which instruction reaches the engine first. The venue's controls over access, sequencing, outages and erroneous trades are consequently part of market structure.</p>
+<p>Maker and taker fees are also design choices. “Maker” generally describes an order that adds resting liquidity; “taker” describes an order that executes against existing liquidity. These labels describe a particular execution, not a permanent identity, and fee incentives can influence the types of orders participants submit.</p>
+<div class="exchange-note"><h3>What to inspect in a venue's rulebook</h3><p>Look for matching priority, auction procedures, order amendment rules, partial-fill treatment, market-protection mechanisms, self-trade prevention, trading halts and the process for correcting erroneous executions. These details reveal how the venue governs access to its matching engine.</p></div>
+</section>
+<section class="blockchain-foundations-section" id="section-05"><h2>05. TRADE EXECUTION, CLEARING AND SETTLEMENT</h2>
+<p>Execution, clearing and settlement describe different obligations in a trade. <strong>Execution</strong> establishes that a trade has been concluded under the venue's rules. <strong>Clearing</strong>, where it exists as a distinct function, determines and manages the obligations arising from those trades, including net amounts due between participants. <strong>Settlement</strong> completes those obligations through the required transfer of assets or final accounting entries.</p>
+<p>These stages should not be assumed to exist as three separate institutions in every crypto market. A custodial exchange may match customer orders and update its internal records without using an independent clearing house. It may also net obligations before arranging blockchain withdrawals. The customer-facing balance is therefore an entry in the platform's accounting system, subject to the platform's legal and operational arrangements.</p>
+<p>In a direct on-chain swap, execution and settlement can occur within the same blockchain transaction: the contract applies its conditions and updates token balances as part of transaction processing. There may be no separate central clearing entity. However, transaction inclusion, confirmation and finality are distinct stages of the underlying network process.</p>
+<p>The key comparison is where obligations become binding, who maintains the authoritative records, whether exposures are netted, and what happens if a participant or infrastructure provider fails between execution and completion. These questions are especially important when a service combines off-chain matching with on-chain settlement.</p>
+<div class="exchange-note"><h3>Do not confuse a trade record with final delivery</h3><p>A platform can display a completed trade while an external withdrawal remains pending. Conversely, a blockchain transaction can be submitted but later fail or be reorganised before the relevant finality threshold. The venue's terms should explain which event it treats as completion for the service it provides.</p></div>
+</section>
+<section class="blockchain-foundations-section" id="section-06"><h2>06. CUSTODY, INTERNAL LEDGERS AND PROOF OF RESERVES</h2>
+<p>In a custodial arrangement, an exchange or appointed custodian controls the relevant private keys or otherwise has the authority to move the assets. The customer-facing balance is normally represented in the provider's books and is connected to contractual rights and the applicable insolvency and client-asset rules. The technical location of assets, the identity of the key controller and the customer's legal claim are related but separate questions.</p>
+<p>The internal ledger records customer entitlements, trades, fees, adjustments and transfers. Its integrity depends on access controls, reconciliation, segregation of duties, audit trails and the ability to reconcile customer-level records with wallet balances and other obligations. A blockchain address showing assets does not, by itself, explain which customers have claims to them.</p>
+<h3>Proof of reserves is not the same as proof of solvency</h3>
+<p>A proof-of-reserves exercise may provide evidence that specified on-chain assets were controlled by an entity at a particular time. Some methods use a Merkle tree or a related cryptographic commitment so customers can check whether a reported balance was included in a snapshot. The assurance depends on the method, scope, timing and independent verification.</p>
+<p>Reserves alone do not establish the full liability side of the balance sheet. A reserve statement may omit obligations, contingent claims, assets pledged elsewhere or assets temporarily borrowed for the snapshot. Nor does a cryptographic inclusion proof independently establish legal ownership, asset segregation, the absence of liens or the quality of internal controls.</p>
+<p>A robust assessment therefore asks: which legal entities and wallets were included; what liabilities and customer claims were measured; whether assets were encumbered; how the snapshot date was selected; who performed the work; and what assurance standard was applied. Proof of reserves is one piece of evidence, not a guarantee of solvency, liquidity or immediate withdrawal availability.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-07"><h2>07. DECENTRALIZED EXCHANGES: THE DEX MODEL</h2>
+<p>Decentralised exchange designs distribute parts of the trading process across smart contracts, network participants and supporting infrastructure. The label covers several architectures: automated market makers, on-chain order books, off-chain order matching with on-chain settlement, and systems in which independent solvers compete to fulfil user intents.</p>
+<p>The relevant question is not whether a product is “fully decentralised”, but which components are governed by code, which are operated by identifiable organisations, and which parties retain powers to change or interrupt the service. A protocol may have immutable core contracts while relying on a hosted interface, privileged upgrade keys, an oracle, a relayer, an RPC provider or a specialised block-building market.</p>
+<p>Self-custody changes who authorises asset movements; it does not remove every dependency. Users may control their wallet keys while still relying on third-party interfaces, token issuers, governance processes and network infrastructure. Likewise, a protocol's on-chain availability does not guarantee that every front end or access route will remain available.</p>
+<div class="exchange-note"><h3>Map the control surface</h3><p>For each component, identify whether it is immutable, upgradeable, pausable, governed by token holders, controlled by a multisignature group or operated by a service provider. This control map is more useful than treating decentralisation as a simple yes-or-no property.</p></div>
+</section>
+<section class="blockchain-foundations-section" id="section-08">
+<h2>08. AUTOMATED MARKET MAKERS AND LIQUIDITY POOLS</h2>
+<p>An <strong>automated market maker (AMM)</strong> is a mechanism that uses a mathematical rule and a pool of assets to quote and execute trades. Instead of maintaining a conventional list of individual buy and sell orders, an AMM lets users trade against reserves held by a smart contract. Liquidity providers deposit assets into the pool and may receive a share of trading fees under the protocol's rules.</p>
+<p>A simple constant-product AMM uses the relationship <strong>x × y = k</strong>, where x and y represent the pool's reserves of two assets and k is kept approximately constant by the swap mechanism, apart from fees and protocol-specific details. If a trader removes some quantity of one asset from the pool, the relative price of the remaining assets changes. Larger trades relative to pool depth generally move the price more.</p>
+<div class="exchange-diagram"><strong>LIQUIDITY PROVIDERS</strong><br/>Deposit a pair of assets into a pool<br/>↓<br/><strong>SMART CONTRACT / AMM</strong><br/>Applies pool rules to calculate a swap<br/>↓<br/><strong>TRADER</strong><br/>Exchanges one asset for another and pays the applicable fee</div>
+<p>The formula is not a prediction of an asset's fundamental value. It describes how the pool's reserves and trading price relate under the protocol's rules. Arbitrage traders may trade against a pool when its price differs from prices elsewhere, helping align quoted prices across venues. Their activity can change the pool's reserves and affect liquidity providers.</p>
+<p>Liquidity providers are not simply depositing money into a savings account. They take market risk. When the relative prices of the deposited assets change, the pool may hold a different mix of assets than the provider originally deposited. This can produce <strong>impermanent loss</strong> relative to simply holding the assets outside the pool. Fees may offset some or all of that difference in some conditions, but they do not guarantee a positive result.</p>
+<p>AMM designs vary. Constant-product pools are one model; other designs use different invariant functions, stable-swap curves, weighted pools or custom logic. It is inaccurate to assume that every DEX uses the same formula or the same liquidity-provider economics.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-09">
+<h2>09. CONCENTRATED LIQUIDITY, SLIPPAGE AND PRICE IMPACT</h2>
+<p>Some AMMs allow liquidity providers to allocate capital within a selected price range rather than across the entire possible price curve. This is known as <strong>concentrated liquidity</strong>. It can make capital more active around prices where trading is expected to occur, potentially increasing liquidity available near the current market price for a given amount of capital.</p>
+<p>The trade-off is that a position may become inactive when the market price moves outside its selected range. A provider may then hold predominantly one of the pool's assets and stop earning swap fees from that position until the price returns to the range or the provider changes the position. Concentrated liquidity therefore requires more active choices and exposes providers to range-management risk.</p>
+<h3>Price impact and slippage are related but different</h3>
+<p><strong>Price impact</strong> is the effect a trade has on the quoted market price because it consumes available liquidity. A large swap against a shallow pool can move the pool price substantially even if the transaction is executed exactly as the protocol calculates.</p>
+<p><strong>Slippage</strong> describes the difference between an expected price or quote and the actual execution price. It can arise because the market changes before execution, because other transactions are processed first, or because the trade itself moves through available liquidity. Interfaces may ask users to set a slippage tolerance: the maximum permitted deviation before the transaction reverts. A wider tolerance can make execution more likely during volatile conditions, but it can also expose the user to a worse price.</p>
+<div class="exchange-note"><h3>A simple distinction</h3>
+<p>Price impact is caused by the size of the trade relative to available liquidity. Slippage is the difference between the expected and realised execution result. A trade can have price impact even in a stable market; slippage can also occur because conditions change between quotation and execution.</p>
+</div>
+<p>Concentrated liquidity can improve capital efficiency near selected prices, but it does not guarantee deep liquidity at every price or during every market condition. Liquidity can be uneven, and large trades may still experience significant price impact.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-10">
+<h2>10. ORDER-BOOK DEXs, AGGREGATORS AND ROUTING</h2>
+<p>Not every DEX uses an AMM. Some decentralised trading systems use order books, where participants submit bids and asks that are matched according to defined rules. The order book may be maintained on-chain, off-chain with on-chain settlement, or through a hybrid architecture. Each design distributes control, latency, transparency and operational responsibility differently.</p>
+<p><strong>DEX aggregators</strong> search across multiple liquidity sources or trading venues to find a route for a requested swap. A route may use one pool or split an order across several pools. In some cases, the aggregator may route through multiple token pairs to reach the desired asset. The purpose is to improve the execution outcome compared with using one pool alone, after accounting for fees and route constraints.</p>
+<p>An aggregator is not necessarily the exchange or liquidity provider. It may be a routing layer that constructs a transaction for the user to sign. The resulting trade still depends on the underlying pools, contracts, token permissions, network conditions and route-specific execution rules.</p>
+<p>Some newer systems use <strong>intents</strong>: the user states a desired outcome, and solvers or market participants compete to fulfil it. This can hide complex routing from the user, but it introduces additional questions about solver selection, quote validity, settlement, execution guarantees and the party responsible if the intended result is not delivered.</p>
+<div class="exchange-note"><h3>Follow the route, not only the brand name</h3>
+<p>When an interface says it found the “best route”, ask which pools or venues are involved, what fees are included, whether the transaction is split, who submits it, what happens if one leg fails and what protections apply to the final output.</p>
+</div>
+</section>
+<section class="blockchain-foundations-section" id="section-11"><h2>11. MARKET QUALITY: LIQUIDITY, SPREAD AND PRICE DISCOVERY</h2>
+<p>Market quality concerns the conditions under which participants can execute trades reliably and at reasonable cost. It cannot be reduced to a single headline statistic. Relevant dimensions include executable depth, bid–ask spread, price impact, resilience during volatility, concentration of liquidity and the consistency of execution across venues.</p>
+<p>Order-book depth describes the quantity available at different price levels. For an AMM, executable liquidity depends on the pool's reserves, pricing curve and—where concentrated liquidity is used—the distribution of active positions around the current price. These measures describe different market structures and should not be compared as if they were identical.</p>
+<p><strong>Resilience</strong> asks how quickly liquidity and prices recover after a large trade or market shock. A venue may appear liquid in calm conditions but become fragile when market makers withdraw, concentrated positions move out of range, or network congestion delays arbitrage. Liquidity that is visible is not necessarily durable or available at the moment it is needed.</p>
+<p>Price differences across venues can create arbitrage opportunities. Arbitrage can help align prices, but it is constrained by fees, transfer delays, capital availability, settlement risk and network conditions. Persistent differences do not automatically represent a risk-free opportunity; they may reflect costs or barriers that prevent rapid convergence.</p>
+<p>Trading volume is a separate measure and should not be treated as a substitute for executable depth or resilience. Crypto Atlas examines volume methodology and reporting quality in the dedicated article <a href="../education/what-is-trading-volume.html">What Is Trading Volume?</a> Here, the focus is on whether a particular market can absorb an order and maintain orderly execution.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-12"><h2>12. MEV, TRANSACTION ORDERING AND EXECUTION RISK</h2>
+<p>For a DEX trade, transaction ordering can affect the price a user receives because a swap changes the state of a liquidity pool. If a pending transaction is visible before block inclusion, other participants may react to it or compete to place transactions before or after it. This creates execution-specific forms of maximal extractable value (MEV).</p>
+<p>One example is a sandwich attack: an adversary places a trade before the user's swap to move the pool price, then places another trade after it to benefit from the resulting price movement. The user's transaction may still execute within its permitted slippage limit, but at a worse price than it would have received without the surrounding transactions.</p>
+<p>The exposure depends on pool depth, trade size, slippage tolerance, transaction visibility, competition among searchers and the block-building path. A wide slippage setting can make a transaction more likely to execute, but it can also permit a less favourable result. A narrow setting limits the permitted price movement but increases the chance that the transaction reverts when conditions change.</p>
+<p>Private transaction submission, protected routing and transaction simulation may reduce exposure to some public-mempool strategies. They do not guarantee optimal execution and may introduce reliance on private relays, builders or specialised intermediaries. The user should understand who receives the transaction and what assurances, if any, are actually provided.</p>
+<div class="exchange-note"><h3>Keep the scope specific</h3><p>This section examines how ordering can change the outcome of a DEX trade. The broader role of transaction propagation, block production and ordering in blockchain architecture is covered separately in <a href="blockchain-architecture.html">Blockchain Architecture</a>.</p></div>
+</section>
+<section class="blockchain-foundations-section" id="section-13">
+<h2>13. HYBRID MODELS, ROLES AND REGULATORY BOUNDARIES</h2>
+<p>The CEX/DEX distinction is useful, but actual market infrastructure is more varied. Some platforms combine an off-chain order book with on-chain settlement. Some DEX interfaces use centrally hosted servers or proprietary routing. Some brokers route orders to third-party venues. Some custodians provide access to trading without operating the market themselves.</p>
+<p>It is therefore helpful to distinguish the following roles:</p>
+<div class="exchange-scroll"><table class="exchange-table">
+<thead><tr><th>Role</th><th>Primary function</th><th>Question to ask</th></tr></thead>
+<tbody>
+<tr><td>Trading venue / exchange</td><td>Provides rules and infrastructure for bringing trading interests together.</td><td>Who operates the venue and controls its rules?</td></tr>
+<tr><td>Broker or execution service</td><td>Receives or executes client orders, potentially by routing them elsewhere.</td><td>Does it act as agent, principal or both?</td></tr>
+<tr><td>Dealer / market maker</td><td>Quotes prices and may trade from its own inventory.</td><td>How are conflicts and pricing handled?</td></tr>
+<tr><td>Custodian</td><td>Safeguards assets or controls keys on behalf of clients.</td><td>Who controls the keys and what are the legal safeguards?</td></tr>
+<tr><td>DEX protocol</td><td>Uses smart contracts or distributed mechanisms to execute trades.</td><td>Who can upgrade, pause or influence the contracts?</td></tr>
+<tr><td>Aggregator</td><td>Routes orders across liquidity sources or venues.</td><td>How are routes selected and fees disclosed?</td></tr>
+<tr><td>OTC desk</td><td>Arranges bilateral or privately negotiated trades, often for larger orders.</td><td>Who is the counterparty and how is settlement secured?</td></tr>
+</tbody></table></div>
+<p>Regulatory frameworks differ by jurisdiction and by the legal nature of the asset and service. In the European Union, the Markets in Crypto-Assets Regulation (MiCA) defines crypto-asset services and includes requirements for authorised providers operating trading platforms. ESMA's guidance stresses the importance of examining the actual order-fulfilment flow rather than relying only on a provider's chosen label.</p>
+<p>International standard-setting work by IOSCO identifies concerns that can arise when one crypto-asset service provider combines exchange operation, brokerage, market-making, custody, lending and other functions under one business group. Such vertical integration can create conflicts of interest. IOSCO's recommendations address governance, disclosure, order handling, market abuse, custody and client-asset protection. They are recommendations for regulators, not a single global law automatically applying in every country.</p>
+<p>Regulation of a centralised service does not automatically mean that every on-chain protocol, interface or developer is regulated in the same way. Nor does the use of a smart contract automatically place an activity outside legal rules. The relevant facts, jurisdiction, participants and service provided all matter.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-14"><h2>14. SECURITY, OPERATIONAL AND MARKET RISKS</h2>
+<p>Exchange risk is best analysed by locating the point at which a failure can occur and identifying who bears its consequences. The following categories focus on market infrastructure rather than repeating general wallet-safety advice.</p>
+<h3>Custodial and venue-level exposures</h3>
+<ul>
+<li><strong>Asset and liability mismatch:</strong> the assets reported as held may not correspond to the full set of customer and other obligations.</li>
+<li><strong>Record integrity:</strong> incomplete reconciliation, weak access controls or unauthorised ledger adjustments can make customer entitlements difficult to verify.</li>
+<li><strong>Conflicts of interest:</strong> a group that operates a venue, acts as broker, makes markets and safeguards client assets may have incentives that are not aligned across those roles.</li>
+<li><strong>Operational concentration:</strong> a single matching engine, custodian, cloud provider or withdrawal system can become a critical point of failure.</li>
+<li><strong>Disorderly intervention:</strong> unclear halt, liquidation, cancellation or withdrawal procedures can amplify stress when markets move rapidly.</li>
+</ul>
+<h3>Protocol and execution-level exposures</h3>
+<ul>
+<li><strong>Contract and upgrade risk:</strong> vulnerabilities or privileged changes can alter the behaviour of pools, routers or settlement contracts.</li>
+<li><strong>Liquidity design risk:</strong> shallow or concentrated liquidity can produce abrupt price impact and make exit conditions materially different from entry conditions.</li>
+<li><strong>Oracle and dependency risk:</strong> protocols may rely on external price feeds, bridges, relayers, interfaces or RPC services whose failure affects execution.</li>
+<li><strong>Transaction-ordering risk:</strong> MEV and block-building arrangements can change execution outcomes or create dependence on specialised intermediaries.</li>
+<li><strong>Governance risk:</strong> concentrated voting power or poorly constrained administrator permissions can change fees, parameters or access rules.</li>
+</ul>
+<p>These categories can overlap. A hybrid venue may combine custodial balances, off-chain matching and on-chain settlement, so a single transaction can depend on several organisations and technical systems. The relevant unit of analysis is the complete service path, not the CEX or DEX label alone.</p>
+<div class="exchange-note"><h3>Risk follows control and dependency</h3><p>For every critical component, ask who operates it, who can change it, what evidence demonstrates its controls, and what recovery process applies if it becomes unavailable. This makes risk comparison specific and testable.</p></div>
+</section>
+<section class="blockchain-foundations-section" id="section-15"><h2>15. HOW TO EVALUATE AN EXCHANGE OR TRADING ROUTE</h2>
+<p>A meaningful evaluation should begin with a defined service and transaction path. “Is this exchange safe?” is too broad to answer without identifying the legal provider, the asset flow, the execution mechanism, the custody model and the user's intended activity.</p>
+<div class="exchange-scroll"><table class="exchange-table"><thead><tr><th>Review area</th><th>Evidence to examine</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Entity and permissions</td><td>Legal terms, contracting entity, regulator register entry, licence scope and geographic restrictions.</td><td>A brand may represent several entities and services; authorisation for one activity does not automatically cover every service.</td></tr>
+<tr><td>Asset control</td><td>Custody agreement, wallet structure, key-control arrangements, segregation and withdrawal terms.</td><td>Shows who can move assets and what legal claim the customer holds.</td></tr>
+<tr><td>Liabilities and assurance</td><td>Liability methodology, reserve disclosures, independent assurance scope and reconciliation procedures.</td><td>Helps distinguish a snapshot of assets from a fuller view of obligations and controls.</td></tr>
+<tr><td>Execution design</td><td>Venue rulebook, matching policy, routing logic, contract addresses and protocol documentation.</td><td>Identifies how the trade is priced, matched and completed.</td></tr>
+<tr><td>Total execution cost</td><td>Spread, depth, price impact, trading fee, network fee, routing fee, slippage and withdrawal cost.</td><td>Prevents comparisons based on one advertised fee while ignoring other costs.</td></tr>
+<tr><td>Control and resilience</td><td>Upgrade and pause permissions, governance distribution, outage history, incident reports and recovery procedures.</td><td>Shows who can intervene and how the service behaves under stress.</td></tr>
+<tr><td>Conflicts and disclosure</td><td>Related-party arrangements, market-making policies, order handling disclosures and conflict controls.</td><td>Reveals whether one provider performs roles with potentially competing incentives.</td></tr>
+</tbody></table></div>
+<p>For a CEX, the analysis should connect the contracting entity to custody, internal accounting, execution rules and withdrawal obligations. For a DEX, it should connect the interface to the deployed contracts, administrator permissions, liquidity sources, routing path and transaction submission method. A protocol audit is relevant evidence, but it does not assess every front end, token, oracle or operational dependency.</p>
+<p>Comparisons should use the same asset pair, trade size, time window and execution assumptions. A fair comparison includes all material costs and recognises that displayed quotes and order-book depth can change before execution. Where possible, conclusions should be based on verifiable rulebooks, contract addresses, regulator registers and transaction-level evidence rather than marketing claims.</p>
+<p>This framework is an educational research method, not a recommendation to use a particular exchange, token, protocol or trading strategy. Legal status, contracts, service providers and market conditions can change; conclusions should therefore be dated and rechecked against current primary evidence.</p>
+</section>
+<section class="blockchain-foundations-section" id="section-16">
+<h2>16. KEY TAKEAWAYS, GLOSSARY AND RESEARCH SOURCES</h2>
+<div class="exchange-takeaways">
+<h3>KEY TAKEAWAYS</h3>
+<ul>
+<li>Crypto-asset trading takes place through multiple types of venues and service providers; “exchange” is not one uniform business model.</li>
+<li>A typical custodial CEX uses an operator-managed trading system and internal ledger. Many customer-to-customer trades are recorded off-chain, while deposits and withdrawals use blockchain transactions.</li>
+<li>Order books organise bids and asks. Spread and depth help describe market conditions, while market orders can consume multiple price levels.</li>
+<li>Execution and settlement are separate concepts. A trade can be matched before the resulting asset transfer is final.</li>
+<li>Proof of reserves alone does not prove that all liabilities are disclosed or that a platform is solvent.</li>
+<li>A DEX may use an AMM, an order book or a hybrid model. Self-custody does not guarantee that every interface or infrastructure component is decentralised.</li>
+<li>AMMs execute swaps against liquidity pools. Pool formulas determine trading prices, while liquidity providers bear market and inventory risks.</li>
+<li>Concentrated liquidity can improve capital efficiency within a price range, but positions can become inactive when prices move outside that range.</li>
+<li>Price impact and slippage are related but distinct. Network fees and transaction ordering also affect the final result of an on-chain swap.</li>
+<li>Aggregators and intent-based systems route trades across venues or liquidity sources; the underlying route and settlement dependencies still matter.</li>
+<li>Market quality cannot be judged by volume alone. Liquidity, depth, spread, trade size, fees and execution reliability all matter.</li>
+<li>CEXs and DEXs have different risk profiles, not a simple universal safety ranking.</li>
+<li>Regulatory treatment depends on the actual service, provider, jurisdiction and applicable law.</li>
+</ul>
+</div>
+<h3>GLOSSARY</h3>
+<div class="exchange-scroll"><table class="exchange-table">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>CEX</td><td>Centralized exchange: a trading platform operated by a central organisation.</td></tr>
+<tr><td>DEX</td><td>Decentralized exchange: a trading mechanism using blockchain-based or distributed components.</td></tr>
+<tr><td>Order book</td><td>A record of buy and sell orders organised by price and, often, time priority.</td></tr>
+<tr><td>Matching engine</td><td>Software that matches compatible orders according to venue rules.</td></tr>
+<tr><td>Bid / Ask</td><td>The buying price offered and the selling price requested.</td></tr>
+<tr><td>Spread</td><td>The difference between the best ask and the best bid.</td></tr>
+<tr><td>Liquidity</td><td>The ability to trade without causing a substantial price change.</td></tr>
+<tr><td>Depth</td><td>The quantity of orders or liquidity available at different prices.</td></tr>
+<tr><td>Maker / Taker</td><td>Roles describing whether an order adds liquidity to, or executes against, existing liquidity.</td></tr>
+<tr><td>Custody</td><td>The safeguarding or control of assets and the means to transfer them.</td></tr>
+<tr><td>Internal ledger</td><td>A platform's own accounting record of customer balances and transactions.</td></tr>
+<tr><td>Proof of reserves</td><td>Evidence intended to show control of specified assets; it does not by itself establish complete liabilities or solvency.</td></tr>
+<tr><td>AMM</td><td>Automated market maker: a mechanism that prices and executes swaps using a mathematical rule and liquidity pool.</td></tr>
+<tr><td>Liquidity pool</td><td>Assets held in a smart contract or protocol structure and made available for trading.</td></tr>
+<tr><td>Impermanent loss</td><td>The difference between the value of a liquidity position and simply holding its assets, caused by changes in relative prices.</td></tr>
+<tr><td>Price impact</td><td>The change in market price caused by the size of a trade relative to available liquidity.</td></tr>
+<tr><td>Slippage</td><td>The difference between an expected quote or price and the realised execution result.</td></tr>
+<tr><td>Aggregator</td><td>A routing service that searches across multiple venues or pools for a trade path.</td></tr>
+<tr><td>MEV</td><td>Maximal extractable value: value obtained by including, excluding or reordering transactions within a block.</td></tr>
+<tr><td>Settlement</td><td>The completion of the asset and payment obligations resulting from a trade.</td></tr>
+</tbody></table></div>
+<h3>RESEARCH SOURCES AND TECHNICAL DOCUMENTATION</h3>
+<div class="exchange-sources">
+<ol>
+<li><strong>European Securities and Markets Authority (ESMA) — Crypto-asset trading platforms business models.</strong> An analysis of centralized, decentralised and hybrid platform models, including on-chain and off-chain trading records. <a href="https://www.esma.europa.eu/sites/default/files/library/esma50-157-1391_crypto_advice.pdf" rel="noopener noreferrer" target="_blank">Read the ESMA report</a>.</li>
+<li><strong>ESMA — MiCA Article 76: Operation of a trading platform for crypto-assets.</strong> EU requirements concerning operating rules, fair and orderly trading, order execution and records. <a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-76-operation-trading-platform-crypto" rel="noopener noreferrer" target="_blank">Read Article 76</a>.</li>
+<li><strong>ESMA — MiCA Article 77: Exchange of crypto-assets for funds or other crypto-assets.</strong> Requirements concerning commercial policies, pricing and publication of transaction information. <a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-77-exchange-crypto-assets-funds-or" rel="noopener noreferrer" target="_blank">Read Article 77</a>.</li>
+<li><strong>ESMA — MiCA Q&amp;A 2653: Distinguishing execution services.</strong> Explains why the actual order-fulfilment flow and the provider's operational role matter when classifying a service. <a href="https://www.esma.europa.eu/publications-data/questions-answers/2653" rel="noopener noreferrer" target="_blank">Read the ESMA Q&amp;A</a>.</li>
+<li><strong>International Organization of Securities Commissions (IOSCO) — Policy Recommendations for Crypto and Digital Asset Markets (2023).</strong> International recommendations covering conflicts of interest, order handling, market abuse, custody and client-asset protection. <a href="https://www.iosco.org/library/pubdocs/pdf/IOSCOPD734.pdf" rel="noopener noreferrer" target="_blank">Read the final report</a>.</li>
+<li>Bank for International Settlements (BIS) — “DeFi risks and the decentralisation illusion” (BIS Quarterly Review, December 2021). Examines the structural risks of DeFi, including decentralisation claims, governance, concentration and dependencies on centralised infrastructure. <a href="https://www.bis.org/publications/defi-risks-and-decentralisation-illusion" rel="noopener noreferrer" target="_blank">Read the BIS Quarterly Review article</a></li>
+<li><strong>BIS Working Paper 1227 — Decentralised dealers? Examining liquidity provision in decentralised exchanges (2024).</strong> Empirical research on liquidity provision and the concentration of sophisticated participants in DEX markets. <a href="https://www.bis.org/publications/working-paper-1227-decentralised-dealers-examining-liquidity-provision-decentralised-exchanges" rel="noopener noreferrer" target="_blank">Read the working paper</a>.</li>
+<li><strong>Uniswap Developers — How Uniswap Works.</strong> Technical documentation on AMMs, liquidity pools, order books and the architecture of Uniswap versions. <a href="https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works" rel="noopener noreferrer" target="_blank">Read the documentation</a>.</li>
+<li><strong>Uniswap Developers — Concentrated Liquidity.</strong> Explains price ranges, ticks, active liquidity and the mechanics of concentrated-liquidity positions. <a href="https://developers.uniswap.org/docs/get-started/concepts/liquidity-providers/concentrated-liquidity" rel="noopener noreferrer" target="_blank">Read the documentation</a>.</li>
+<li><strong>Uniswap Developers — Understanding Swaps.</strong> Describes swaps, price impact, liquidity pools and execution against AMM liquidity. <a href="https://developers.uniswap.org/docs/get-started/concepts/traders/swaps" rel="noopener noreferrer" target="_blank">Read the documentation</a>.</li>
+<li><strong>Ethereum.org — Maximal Extractable Value (MEV).</strong> Technical overview of transaction ordering, front-running and sandwich trading. <a href="https://ethereum.org/developers/docs/mev/" rel="noopener noreferrer" target="_blank">Read the documentation</a>.</li>
+<li><strong>Hägele (2024) — Centralized exchanges vs. decentralized exchanges in cryptocurrency markets: A systematic literature review.</strong> Academic review of research on CEX and DEX market structures. <a href="https://doi.org/10.1007/s12525-024-00714-2" rel="noopener noreferrer" target="_blank">Read the research paper</a>.</li>
+<li><strong>Barbon and Ranaldo (published online 2026) — On the Quality of Cryptocurrency Markets: Centralized vs. Decentralized Exchanges.</strong> Empirical comparison of transaction costs and market quality across centralised and decentralised venues. <a href="https://doi.org/10.1287/mnsc.2024.07703" rel="noopener noreferrer" target="_blank">Read the research paper</a>.</li>
+</ol>
+</div>
+<p><em>Editorial note: This study explains market structures and selected technical and regulatory frameworks. Exchange services, protocol versions, deployed contracts, legal requirements and market conditions can change. Regulatory sources are used to describe the scope of their respective frameworks, not to imply that one jurisdiction's rules apply worldwide. Project documentation describes stated technical designs and is not independent proof of security. This article is educational and does not endorse any exchange, token, protocol or trading strategy.</em></p>
+</section>
+</div>
+<nav aria-label="Crypto Atlas ecosystem navigation" class="blockchain-foundations-navigation">
+<a href="exchange-continent.html">← BACK TO EXCHANGE CONTINENT RESEARCH PLAN</a>
+<a href="index.html">← BACK TO CRYPTO ATLAS ECOSYSTEM</a>
+<a href="../education/index.html">EXPLORE EDUCATION →</a>
+</nav>
+</main>
+<footer class="ecosystem-footer"><p>Crypto Atlas — information, sources and data.</p></footer>
+</body>
+</html>
