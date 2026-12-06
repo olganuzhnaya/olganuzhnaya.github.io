@@ -1,5 +1,15 @@
 [
   {
+    "title": "A security warning about the BN254 curve",
+    "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+    "published_at": "Sun, 06 Dec 2026 00:00:00 GMT",
+    "description": "This is a security warning about BN254, a curve relied upon by Tornado Cash and other SNARK-based systems across Ethereum and other networks. BN254 should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 is not at risk. ETH and tokens held in ordinary wallets are...",
+    "category": "Security",
+    "image": "",
+    "source": "Ethereum Foundation",
+    "source_url": "https://blog.ethereum.org/en/feed.xml"
+  },
+  {
     "title": "Glamsterdam Hoodi Testnet Reschedule",
     "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
     "published_at": "Tue, 01 Dec 2026 00:00:00 GMT",
@@ -186,16 +196,6 @@
     "description": "The Ethereum Foundation’s Trillion Dollar Security (1TS) initiative is proud to announce a grant allocation to Freedom of the Press Foundation (FPF) to support the continued development of WEBCAT. WEBCAT is an open source tool that lets browsers verify that code served by an enrolled website matches what its developers...",
     "category": "Funding Coordination",
     "image": "",
-    "source": "Ethereum Foundation",
-    "source_url": "https://blog.ethereum.org/en/feed.xml"
-  },
-  {
-    "title": "Ethereum Foundation Board Update",
-    "url": "https://blog.ethereum.org/en/2026/07/29/ef-board-update",
-    "published_at": "Wed, 29 Jul 2026 00:00:00 GMT",
-    "description": "We are pleased to share that pcaversaccio (pc) has joined the Ethereum Foundation Board. pc is a long time contributor to the Ethereum ecosystem, a co-founder and lead of SEAL 911, and has been a member of the EF's Silviculture Society, which provides informal counsel to EF aimed at...",
-    "category": "Organizational",
-    "image": "https://storage.googleapis.com/ethereum-hackmd/upload_1b9690e36ff9d806d7645288a806e10e.png",
     "source": "Ethereum Foundation",
     "source_url": "https://blog.ethereum.org/en/feed.xml"
   }
