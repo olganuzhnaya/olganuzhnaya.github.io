@@ -1470,3 +1470,14 @@
         text-align: center;
     }
 }
+/* CEX CARD — KEEP TITLE COLOUR ON HOVER */
+
+.bitcoin-territory h3 a,
+.bitcoin-territory h3 a:link,
+.bitcoin-territory h3 a:visited,
+.bitcoin-territory h3 a:hover,
+.bitcoin-territory h3 a:focus,
+.bitcoin-territory h3 a:active {
+    color: #f2d49a;
+    text-decoration: none;
+}
