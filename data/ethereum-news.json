@@ -1,5 +1,15 @@
 [
   {
+    "title": "PQAI #2: Cryptographic War Mode",
+    "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+    "published_at": "Tue, 08 Dec 2026 00:00:00 GMT",
+    "description": "Recent cryptanalysis and frontier AI capability developments have substantially increased the urgency of Ethereum reaching post-quantum and post-AI security (PQAI). New information is emerging daily, and EF priorities have shifted accordingly. The direction of travel is clear even if the precise forms of the threats have not emerged. The actions...",
+    "category": "Research & Development",
+    "image": "https://storage.googleapis.com/ethereum-hackmd/upload_558cc2161e0fdd518bbcc61368cd0368.png",
+    "source": "Ethereum Foundation",
+    "source_url": "https://blog.ethereum.org/en/feed.xml"
+  },
+  {
     "title": "A security warning about the BN254 curve",
     "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
     "published_at": "Sun, 06 Dec 2026 00:00:00 GMT",
@@ -186,16 +196,6 @@
     "description": "tl;dr: Meet Platåberget: Glamsterdam's (Gloas + Amsterdam) early testing ground open to public participation. This upgrade comes with breaking changes for application developers. Notably, any tool that relies on a hardcapped maximum gas limit (think wallets, indexers and gas estimators) will break and needs to be updated. Please use this...",
     "category": "Protocol Announcements",
     "image": "https://blog.ethereum.org/images/posts/2026/plataberget.webp",
-    "source": "Ethereum Foundation",
-    "source_url": "https://blog.ethereum.org/en/feed.xml"
-  },
-  {
-    "title": "Announcing a Trillion Dollar Security grant for WEBCAT",
-    "url": "https://blog.ethereum.org/en/2026/08/05/1ts-grant",
-    "published_at": "Wed, 05 Aug 2026 00:00:00 GMT",
-    "description": "The Ethereum Foundation’s Trillion Dollar Security (1TS) initiative is proud to announce a grant allocation to Freedom of the Press Foundation (FPF) to support the continued development of WEBCAT. WEBCAT is an open source tool that lets browsers verify that code served by an enrolled website matches what its developers...",
-    "category": "Funding Coordination",
-    "image": "",
     "source": "Ethereum Foundation",
     "source_url": "https://blog.ethereum.org/en/feed.xml"
   }
