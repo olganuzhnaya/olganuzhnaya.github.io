@@ -1,5 +1,15 @@
 [
   {
+    "title": "Introducing the Ethereum Kernel",
+    "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
+    "published_at": "Wed, 09 Dec 2026 00:00:00 GMT",
+    "description": "Ethereum runs on work most people never see: client software updated for every upgrade, testing that keeps hard forks smooth, and security bugs handled discreetly before anyone can exploit them. Most of it is open source work that serves as a public good: everyone benefits, whether or not they pay...",
+    "category": "Funding Coordination",
+    "image": "https://storage.googleapis.com/ethereum-hackmd/upload_bd7336e8ee7dc80bd542b55747692e1d.png",
+    "source": "Ethereum Foundation",
+    "source_url": "https://blog.ethereum.org/en/feed.xml"
+  },
+  {
     "title": "PQAI #2: Cryptographic War Mode",
     "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
     "published_at": "Tue, 08 Dec 2026 00:00:00 GMT",
@@ -186,16 +196,6 @@
     "description": "Q2 2026 carried forward our focus on advancing Ethereum’s resilience and capabilities, supporting key work in zero-knowledge proofs, client diversity, formal verification, and open-source tooling. See the list below of the projects and ecosystem efforts supported this quarter as builders build and strengthen the network. Explore the full list...",
     "category": "Ecosystem Support Program",
     "image": "https://storage.googleapis.com/ethereum-hackmd/upload_fd63dc334e72e1c2885cb7969adc1faf.jpg",
-    "source": "Ethereum Foundation",
-    "source_url": "https://blog.ethereum.org/en/feed.xml"
-  },
-  {
-    "title": "Announcing the Platåberget Testnet",
-    "url": "https://blog.ethereum.org/en/2026/08/17/plataberget-testnet",
-    "published_at": "Mon, 17 Aug 2026 00:00:00 GMT",
-    "description": "tl;dr: Meet Platåberget: Glamsterdam's (Gloas + Amsterdam) early testing ground open to public participation. This upgrade comes with breaking changes for application developers. Notably, any tool that relies on a hardcapped maximum gas limit (think wallets, indexers and gas estimators) will break and needs to be updated. Please use this...",
-    "category": "Protocol Announcements",
-    "image": "https://blog.ethereum.org/images/posts/2026/plataberget.webp",
     "source": "Ethereum Foundation",
     "source_url": "https://blog.ethereum.org/en/feed.xml"
   }
