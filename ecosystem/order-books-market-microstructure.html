@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Books &amp; Market Microstructure | Crypto Atlas</title>
+    <meta name="description" content="A research study of order books, bids and asks, spreads, order types, matching engines, execution priority, liquidity and the mechanics of trade execution in digital-asset markets.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/ecosystem.css">
+    <style>
+        .cex-research-content { display:grid; gap:22px; margin-top:45px; }
+        .cex-toc-panel,.cex-section-panel {
+            padding:30px; border:1px solid rgba(198,155,85,.65); border-radius:10px;
+            background:linear-gradient(135deg,#173b3d,#102a32);
+            box-shadow:0 7px 20px rgba(0,0,0,.13); color:#d0dddd;
+        }
+        .cex-toc-panel h2,.cex-section-panel>h2 {
+            margin:0 0 22px; color:#f2d49a; font-family:Georgia,serif;
+            font-size:23px; line-height:1.4; letter-spacing:1.5px;
+        }
+        .cex-section-panel h3 {
+            margin-top:25px; color:#d6b775; font-family:Georgia,serif; font-size:18px;
+        }
+        .cex-section-panel p,.cex-section-panel li,.cex-toc-panel li {
+            color:#d0dddd; font-size:15px; line-height:1.85;
+        }
+        .cex-section-panel p { margin:14px 0; }
+        .cex-section-panel strong { color:#f2d49a; }
+        .cex-toc-panel ol { padding-left:24px; margin-bottom:0; }
+        .cex-toc-panel li { margin:7px 0; }
+        .cex-toc-panel a,.cex-section-panel a {
+            color:#83d9cf; text-decoration:underline; text-underline-offset:3px;
+        }
+        .cex-toc-panel a:hover,.cex-section-panel a:hover { color:#f2d49a; }
+        .exchange-table { width:100%; border-collapse:collapse; margin:18px 0; color:#d0dddd; font-size:14px; }
+        .exchange-table th,.exchange-table td {
+            padding:12px; border:1px solid rgba(198,155,85,.45); text-align:left; vertical-align:top; line-height:1.65;
+        }
+        .exchange-table th { color:#f2d49a; background:rgba(255,255,255,.06); }
+        .exchange-scroll { overflow-x:auto; }
+        .exchange-note { margin:25px 0; padding:22px; border-left:3px solid #c69b55; background:rgba(255,255,255,.045); }
+        .exchange-note h3 { margin-top:0; color:#f2d49a; }
+        .exchange-diagram {
+            margin:22px 0; padding:18px; border:1px solid rgba(198,155,85,.35);
+            background:rgba(255,255,255,.025); text-align:center; line-height:1.9;
+        }
+        .exchange-diagram strong { color:#f2d49a; }
+        .exchange-sources { margin-top:0; padding-top:30px; border-top:1px solid rgba(198,155,85,.65); }
+        .exchange-sources h2 { color:#f2d49a; }
+        .exchange-sources ul { padding-left:24px; margin:18px 0 0; }
+        .exchange-sources li { margin:10px 0; overflow-wrap:anywhere; }
+        .cex-brand-footer {
+            margin-top:0; text-align:center; border-color:rgba(198,155,85,.45);
+            background:linear-gradient(135deg,#102a32,#0b2028);
+        }
+        .cex-brand-footer p:first-child {
+            color:#f2d49a; font-family:Georgia,serif; font-size:13px; letter-spacing:2px;
+        }
+        .cex-brand-footer p:last-child { max-width:900px; margin:12px auto 0; color:#b8c9c8; font-size:13px; line-height:1.75; }
+        @media(max-width:700px) {
+            .cex-toc-panel,.cex-section-panel { padding:21px; }
+            .exchange-table { font-size:12px; }
+            .exchange-table th,.exchange-table td { padding:8px; }
+            .cex-section-panel.exchange-sources { padding-top:23px; }
+            .cex-brand-footer p:first-child { font-size:11px; letter-spacing:1.3px; }
+        }
+    </style>
+</head>
+<body>
+<header class="ecosystem-header">
+    <nav class="ecosystem-nav" aria-label="Main navigation">
+        <a class="ecosystem-brand" href="../index.html">CRYPTO ATLAS</a>
+        <div class="ecosystem-nav-links">
+            <a href="../index.html">HOME</a>
+            <a href="../news.html">NEWS</a>
+            <a href="../education/index.html">EDUCATION</a>
+            <a href="index.html">ECOSYSTEM</a>
+        </div>
+    </nav>
+</header>
+
+<main class="bitcoin-world-page">
+    <section class="bitcoin-world-intro cex-article-intro">
+        <p class="bitcoin-world-label">CRYPTO ATLAS ECOSYSTEM · REGION 03 · STUDY 03</p>
+        <h1>ORDER BOOKS &amp; MARKET MICROSTRUCTURE</h1>
+        <h2>How Trading Intentions Become Executed Transactions</h2>
+        <p>
+            A market is more than a displayed price. It is a rule-governed process in which
+            orders arrive, compete for priority, interact with available liquidity and become
+            executions. This study follows that process from the first quote to the completed trade.
+        </p>
+        <div class="exchange-meta">
+            <span>BIDS &amp; ASKS</span>
+            <span>ORDER TYPES</span>
+            <span>MATCHING ENGINES</span>
+            <span>EXECUTION PRIORITY</span>
+            <span>MARKET QUALITY</span>
+        </div>
+    </section>
+
+    <div class="cex-research-content">
+        <nav class="cex-toc-panel" aria-label="Research contents">
+            <h2>RESEARCH CONTENTS</h2>
+            <ol>
+                <li><a href="#market">A market is a process, not a price</a></li>
+                <li><a href="#order-book">Inside a central limit order book</a></li>
+                <li><a href="#quotes">Bids, asks, spread and the midpoint</a></li>
+                <li><a href="#order-types">How order instructions differ</a></li>
+                <li><a href="#lifecycle">From order submission to execution</a></li>
+                <li><a href="#priority">Matching engines and execution priority</a></li>
+                <li><a href="#example">A trade, step by step</a></li>
+                <li><a href="#liquidity">Maker, taker and market quality</a></li>
+                <li><a href="#signals">Price discovery, order flow and information</a></li>
+                <li><a href="#safeguards">Market safeguards and venue differences</a></li>
+                <li><a href="#evaluation">How to examine a trading venue</a></li>
+                <li><a href="#takeaways">Key takeaways</a></li>
+                <li><a href="#glossary">Glossary</a></li>
+                <li><a href="#sources">Sources and further reading</a></li>
+            </ol>
+        </nav>
+
+        <section class="cex-section-panel" id="market">
+            <h2>01 · A market is a process, not a price</h2>
+            <p>
+                A price shown on a trading screen is only a snapshot of a much larger process.
+                At any moment, participants may be offering to buy, offering to sell, changing
+                their instructions or cancelling them. A trading venue applies its rules to
+                those instructions and determines which can interact.
+            </p>
+            <p>
+                <strong>Market microstructure</strong> is the study of how trading is organised
+                and how its rules, technology and participants shape price formation, execution
+                and market quality. It asks practical questions: how does an order enter the
+                market, which competing order receives priority, how much can be executed, at
+                what price, and what information becomes visible afterwards?
+            </p>
+            <p>
+                This study concentrates on the <strong>central limit order book (CLOB)</strong>,
+                a widely used design in which participants submit orders that can rest in a
+                public or otherwise disseminated book until they are matched, cancelled or expire.
+                Many centralized crypto exchanges use this model. Some decentralised venues also
+                use on-chain or off-chain order-book designs, although their settlement and
+                infrastructure can differ.
+            </p>
+            <div class="exchange-note">
+                <h3>Keep four layers separate</h3>
+                <p><strong>Quote:</strong> a displayed intention to buy or sell at stated terms.</p>
+                <p><strong>Order:</strong> an instruction submitted under a venue's rules.</p>
+                <p><strong>Execution:</strong> the event in which compatible orders are matched and a trade is created.</p>
+                <p><strong>Settlement:</strong> the process that completes the resulting asset or account obligations.</p>
+            </div>
+            <p>
+                These stages may happen close together, but they are not interchangeable.
+                An order can be accepted without being executed; an execution can be partial;
+                and the venue's rules determine when the resulting trade is treated as settled.
+                The broader distinction between execution and settlement is introduced in the
+                <a href="exchange-continent-overview.html">Exchange Continent overview</a>.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="order-book">
+            <h2>02 · Inside a central limit order book</h2>
+            <p>
+                An order book organises outstanding buy and sell interest for one trading pair.
+                The buy side is commonly called the <strong>bid side</strong>; the sell side is
+                the <strong>ask</strong> or <strong>offer side</strong>. Each order may specify
+                a price and a quantity, together with additional instructions.
+            </p>
+            <p>
+                A simplified book groups orders by price level. At each level, the displayed
+                quantity represents the amount currently available under the venue's display
+                rules. Some venues also support hidden or reserve quantity, so the visible book
+                need not reveal every order or the full interest of every participant.
+            </p>
+            <div class="exchange-scroll">
+                <table class="exchange-table">
+                    <thead><tr><th>SELL SIDE · ASKS</th><th>PRICE (illustrative)</th><th>BUY SIDE · BIDS</th></tr></thead>
+                    <tbody>
+                        <tr><td>0.40 BTC</td><td>$60,020</td><td>—</td></tr>
+                        <tr><td>0.30 BTC</td><td>$60,010</td><td>—</td></tr>
+                        <tr><td>0.50 BTC</td><td>$60,000</td><td>—</td></tr>
+                        <tr><td>—</td><td>$59,990</td><td>0.35 BTC</td></tr>
+                        <tr><td>—</td><td>$59,980</td><td>0.60 BTC</td></tr>
+                        <tr><td>—</td><td>$59,970</td><td>0.45 BTC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                The table is a teaching example, not live market data. In a real interface,
+                the best ask is the lowest available sell price and the best bid is the highest
+                available buy price. Further price levels show how much displayed interest sits
+                behind the best quotes.
+            </p>
+            <h3>Price levels, depth and increments</h3>
+            <p>
+                <strong>Depth</strong> describes the quantity of orders available at different
+                prices. A book with more displayed quantity near the best quotes may be able to
+                absorb more incoming trading interest before the execution price moves through
+                several levels. Depth can change rapidly as orders are added, filled or cancelled.
+            </p>
+            <p>
+                A venue also defines a <strong>tick size</strong>, the permitted price increment,
+                and a <strong>lot size</strong> or quantity increment. These constraints affect
+                which prices and quantities can be submitted. They are venue- and instrument-specific;
+                the same asset may have different trading parameters on different venues.
+            </p>
+            <div class="exchange-note">
+                <h3>A visible book is not the whole market</h3>
+                <p>
+                    Displayed depth may omit hidden or reserve orders, interest on other venues,
+                    broker-held instructions and liquidity that is not currently quoted. A book
+                    is a view of one venue's available information under its publication rules,
+                    not a complete inventory of every potential buyer and seller.
+                </p>
+            </div>
+        </section>
+
+        <section class="cex-section-panel" id="quotes">
+            <h2>03 · Bids, asks, spread and the midpoint</h2>
+            <p>
+                The <strong>best bid</strong> is the highest displayed buying price. The
+                <strong>best ask</strong> is the lowest displayed selling price. The difference
+                between them is the <strong>bid–ask spread</strong>. It is one of the most visible
+                measures of the immediate cost of crossing from one side of the book to the other.
+            </p>
+            <div class="exchange-diagram">
+                <strong>BEST BID</strong> · $59,990
+                <br>↓
+                <strong>MIDPOINT</strong> · $59,995
+                <br>↑
+                <strong>BEST ASK</strong> · $60,000
+                <br><br>
+                <strong>SPREAD</strong> · $10
+            </div>
+            <p>
+                In this hypothetical example, the midpoint is halfway between the best bid and
+                best ask. It is a reference value, not necessarily a price at which anyone can
+                trade. A buyer who wants immediate execution generally interacts with available
+                asks; a seller seeking immediate execution generally interacts with available bids.
+            </p>
+            <p>
+                The <strong>last traded price</strong> is different again: it records the price
+                of the most recent execution. It may be above or below the current midpoint, and
+                it does not guarantee the price available for a new order. The book can change
+                between the last trade and the next incoming instruction.
+            </p>
+            <h3>What a spread can and cannot tell us</h3>
+            <p>
+                A narrower spread often indicates that the best buy and sell quotes are closer
+                together. But spread alone does not describe the amount available at those prices,
+                the likelihood that quotes will remain in place, the fees charged by the venue,
+                or the cost of executing a larger order. A small quoted spread can coexist with
+                limited depth.
+            </p>
+            <p>
+                Some markets also publish a consolidated best bid and offer across multiple venues.
+                A single crypto exchange's best bid and ask should not automatically be treated as
+                the best price available across the entire market.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="order-types">
+            <h2>04 · How order instructions differ</h2>
+            <p>
+                An order type defines what the participant is asking the trading system to do.
+                The exact names, availability and behaviour vary by venue and product. The
+                following descriptions explain common concepts; they are not a promise that every
+                exchange implements them in the same way.
+            </p>
+            <div class="exchange-scroll">
+                <table class="exchange-table">
+                    <thead><tr><th>Instruction</th><th>What it asks the venue to do</th><th>Main limitation or consideration</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Market order</strong></td><td>Seek immediate execution against the best available opposite-side orders.</td><td>Execution price is not fixed; a large order may fill across several price levels.</td></tr>
+                        <tr><td><strong>Limit order</strong></td><td>Buy or sell only at the stated limit price or a better price.</td><td>Execution is not guaranteed; the order may remain open or fill only in part.</td></tr>
+                        <tr><td><strong>Stop-market</strong></td><td>Activate a market order after a specified trigger condition is met.</td><td>The trigger is not a guaranteed execution price; the resulting order may fill at a different price.</td></tr>
+                        <tr><td><strong>Stop-limit</strong></td><td>Activate a limit order after a specified trigger condition is met.</td><td>The limit can constrain the price, but the order may not execute.</td></tr>
+                        <tr><td><strong>Iceberg / reserve</strong></td><td>Display only a portion of a larger order while keeping a reserve quantity undisplayed.</td><td>Display, replenishment and queue-priority rules differ by venue.</td></tr>
+                        <tr><td><strong>Post-only</strong></td><td>Require a limit order to rest on the book rather than immediately remove liquidity.</td><td>Depending on venue rules, an order that would execute immediately may be rejected or cancelled.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Time-in-force instructions</h3>
+            <p>
+                Order type and time-in-force are related but separate. A time-in-force instruction
+                tells the venue how long an order may remain active or what to do with any unfilled
+                quantity after an attempted execution.
+            </p>
+            <ul>
+                <li><strong>GTC — Good 'til Cancelled:</strong> the order remains active until filled, cancelled or otherwise removed under the venue's rules.</li>
+                <li><strong>GTD — Good 'til Date/Time:</strong> the order expires at a specified time.</li>
+                <li><strong>IOC — Immediate or Cancel:</strong> execute the immediately available quantity and cancel the remainder.</li>
+                <li><strong>FOK — Fill or Kill:</strong> execute the entire quantity immediately or cancel the order rather than leave a partial remainder.</li>
+            </ul>
+            <div class="exchange-note">
+                <h3>Order labels are not universal contracts</h3>
+                <p>
+                    Similar names can conceal different trigger sources, activation rules,
+                    protections and cancellation behaviour. Before relying on an order instruction,
+                    read the specific venue's trading rules and check whether its stop trigger uses
+                    last-trade prices, mark prices, index prices or another reference.
+                </p>
+            </div>
+            <p>
+                The SEC's investor education material explains the general distinction between
+                market, limit and stop instructions, while crypto venues publish their own
+                implementation details. See the
+                <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14" target="_blank" rel="noopener noreferrer">SEC Investor Bulletin on order types</a>
+                and <a href="https://support.kraken.com/articles/7570598822932-market-and-limit-orders" target="_blank" rel="noopener noreferrer">Kraken's market and limit order explanation</a>.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="lifecycle">
+            <h2>05 · From order submission to execution</h2>
+            <p>
+                A trade begins with an instruction, but an exchange does not simply accept every
+                message and immediately create a transaction. A typical order-book workflow
+                includes validation, risk checks, book entry or matching, execution reporting and
+                account updates. The precise sequence depends on the venue's architecture.
+            </p>
+            <div class="exchange-diagram">
+                <strong>1 · SUBMIT</strong> — a participant sends an order
+                <br>↓
+                <strong>2 · VALIDATE</strong> — format, permissions, balances and trading limits are checked
+                <br>↓
+                <strong>3 · MATCH OR REST</strong> — the order interacts with eligible opposite-side orders or joins the book
+                <br>↓
+                <strong>4 · EXECUTE</strong> — compatible quantities are matched; a fill may be partial
+                <br>↓
+                <strong>5 · REPORT &amp; UPDATE</strong> — trade and order status are communicated; remaining quantity is handled
+            </div>
+            <h3>Validation and available balance</h3>
+            <p>
+                A venue may check whether the account is permitted to trade the instrument,
+                whether the quantity meets minimum and maximum limits, whether the price is
+                within permitted bands, and whether sufficient funds or collateral are available.
+                In a custodial system, the venue may reserve or hold the relevant balance while
+                an order is open so that the same funds cannot be committed to conflicting orders.
+            </p>
+            <h3>Resting, matching and partial fills</h3>
+            <p>
+                If an incoming order cannot immediately interact with an eligible opposite-side
+                order, it may rest in the book if its instructions allow. If it can match, it may
+                execute against one or several resting orders. When the available quantity is
+                smaller than the incoming order, the result can be a <strong>partial fill</strong>:
+                some quantity trades and the remainder may rest, continue matching or be cancelled,
+                depending on the order's instructions.
+            </p>
+            <p>
+                After an execution, the venue updates the remaining quantity of affected orders
+                and publishes or reports the resulting trade according to its market-data rules.
+                In a custodial exchange, the corresponding customer account balances are normally
+                updated in the platform's internal records. That account update is distinct from
+                an external blockchain withdrawal.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="priority">
+            <h2>06 · Matching engines and execution priority</h2>
+            <p>
+                A <strong>matching engine</strong> is the software component that applies a
+                venue's matching rules to eligible orders. It determines which orders interact,
+                how much quantity is matched and at what price. Its algorithm is part of the
+                venue's rulebook and market design.
+            </p>
+            <h3>Price-time priority</h3>
+            <p>
+                Under a common <strong>price-time priority</strong> model, the best price ranks
+                first. If multiple orders have the same price, the order that arrived earlier
+                receives priority. This is often described as FIFO — first in, first out — within
+                a price level. An incoming order consumes eligible resting quantity according to
+                that priority until the incoming quantity is filled or no eligible orders remain.
+            </p>
+            <h3>Other allocation models</h3>
+            <p>
+                Price-time priority is not universal. Some markets use <strong>pro-rata</strong>
+                allocation, where eligible orders at a price level receive an allocation based
+                on their relative size, subject to the venue's detailed rules. Some venues use
+                price-display-time or other hybrid models that distinguish displayed and hidden
+                interest. Auctions can apply separate uncrossing and allocation procedures.
+            </p>
+            <p>
+                Queue position can matter. A new order at an already occupied price level may
+                join behind earlier eligible orders. An amendment that changes price or quantity
+                can affect priority; some venues assign a new timestamp or queue position after
+                specified changes. Hidden or reserve quantities may have their own priority rules.
+                These details cannot safely be assumed from the name of the algorithm alone.
+            </p>
+            <div class="exchange-note">
+                <h3>Why matching rules matter</h3>
+                <p>
+                    Two venues can display similar bid and ask prices but produce different
+                    outcomes because their allocation algorithms, order attributes, access
+                    controls and latency conditions differ. The published rules are the
+                    authoritative starting point for understanding execution priority.
+                </p>
+            </div>
+            <p>
+                For a concrete example, Coinbase's trading rules describe price-time priority
+                for its order books. Nasdaq's market model documents continuous trading,
+                price priority and the applicable allocation methods for its listed products.
+                See <a href="https://www.coinbase.com/legal/trading_rules" target="_blank" rel="noopener noreferrer">Coinbase Exchange Trading Rules</a>
+                and the <a href="https://www.nasdaq.com/docs/2026/09/14/NEQD-Market-Model-3.3.0.pdf" target="_blank" rel="noopener noreferrer">Nasdaq Market Model &amp; Functionality</a>.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="example">
+            <h2>07 · A trade, step by step</h2>
+            <p>
+                Consider a hypothetical order book with three sell orders: 0.40 BTC offered at
+                $60,000, 0.30 BTC at $60,010 and 0.50 BTC at $60,020. A new market buy order
+                requests 0.60 BTC.
+            </p>
+            <div class="exchange-scroll">
+                <table class="exchange-table">
+                    <thead><tr><th>Step</th><th>Resting sell order</th><th>Quantity executed</th><th>Incoming buy quantity remaining</th></tr></thead>
+                    <tbody>
+                        <tr><td>Start</td><td>—</td><td>—</td><td>0.60 BTC</td></tr>
+                        <tr><td>1</td><td>0.40 BTC at $60,000</td><td>0.40 BTC at $60,000</td><td>0.20 BTC</td></tr>
+                        <tr><td>2</td><td>0.30 BTC at $60,010</td><td>0.20 BTC at $60,010</td><td>0.00 BTC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                The incoming order is completed in two executions. The first resting order is
+                fully consumed; the second is reduced from 0.30 BTC to 0.10 BTC. The third order
+                at $60,020 is not reached. The buyer receives 0.60 BTC, but not all of it at one
+                single price.
+            </p>
+            <p>
+                In this simplified example, the total consideration is $36,002 and the
+                quantity-weighted average execution price is approximately $60,003.33 per BTC,
+                before fees. The actual fill report would show the individual executions and
+                quantities, not just the average.
+            </p>
+            <div class="exchange-note">
+                <h3>What this example demonstrates</h3>
+                <p>
+                    A market order does not mean “trade at the last displayed price”. It means
+                    seek execution against available orders under the venue's rules. A sufficiently
+                    large order may consume several price levels, and the final result depends on
+                    the book at the time the matching engine processes it.
+                </p>
+            </div>
+        </section>
+
+        <section class="cex-section-panel" id="liquidity">
+            <h2>08 · Maker, taker and market quality</h2>
+            <p>
+                The terms <strong>maker</strong> and <strong>taker</strong> describe how an order
+                interacts with the book. A maker order adds resting liquidity by remaining
+                available for another participant to trade against. A taker order removes
+                available liquidity by executing against one or more resting orders.
+            </p>
+            <p>
+                These are execution roles, not permanent categories of people. A limit order
+                can be a maker if it rests, or a taker if it immediately crosses the book and
+                executes. An order can even have both roles if part of it executes immediately
+                and the remainder rests, where the venue's rules permit that outcome.
+            </p>
+            <h3>Measures used to describe market quality</h3>
+            <ul>
+                <li><strong>Quoted spread:</strong> the difference between the best ask and best bid at a particular moment.</li>
+                <li><strong>Depth:</strong> the quantity available at or across selected price levels.</li>
+                <li><strong>Trading volume:</strong> the quantity or value actually traded over a defined period; it is not the same as displayed orders.</li>
+                <li><strong>Volatility:</strong> the degree to which prices vary over time. It describes price movement, not liquidity by itself.</li>
+                <li><strong>Resiliency:</strong> how quickly quotes and depth recover after a trade or market shock.</li>
+                <li><strong>Execution cost:</strong> the combined effect of quoted prices, fees and the price movement experienced while an order is filled.</li>
+            </ul>
+            <p>
+                No single measure is sufficient. A venue can show a narrow spread but little
+                depth; high reported volume can coexist with unstable quotes; and a deep book
+                can change quickly when volatility rises. Comparisons should use the same
+                instrument, time window, units and methodology.
+            </p>
+            <p>
+                Maker-taker fee schedules may encourage participants to post orders or reward
+                immediate execution. Fees are only one influence on order placement. Participants
+                also consider inventory risk, volatility, information asymmetry, funding costs,
+                connectivity and the chance that a resting order will be executed just before
+                the market moves against it.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="signals">
+            <h2>09 · Price discovery, order flow and information</h2>
+            <p>
+                <strong>Price discovery</strong> is the process through which trading interest
+                and new information are reflected in market prices. In an order-book market,
+                prices can change when participants submit more aggressive bids or asks, when
+                resting orders are executed, or when existing quotes are cancelled or replaced.
+            </p>
+            <p>
+                The sequence and size of orders — often called <strong>order flow</strong> —
+                can provide information about the balance of buying and selling interest. But
+                order-book data must be interpreted carefully. A displayed order is an intention
+                that can change; it is not proof that a trade will occur or that the participant
+                holds a particular view about future prices.
+            </p>
+            <h3>Displayed liquidity can move or disappear</h3>
+            <p>
+                Orders may be cancelled because a participant changes its valuation, manages
+                risk, updates a quote or no longer wishes to trade. Rapid cancellation is not,
+                by itself, proof of manipulation. Conversely, placing orders with the intent to
+                create a misleading impression of supply or demand can raise market-integrity
+                concerns. The assessment depends on evidence, applicable rules and context.
+            </p>
+            <h3>Latency and information asymmetry</h3>
+            <p>
+                Market participants do not necessarily receive or process information at the
+                same speed. Network distance, exchange connectivity, data-feed design and system
+                performance can affect when an instruction reaches a venue. This makes the
+                venue's sequencing rules, access conditions and market-data publication practices
+                important parts of microstructure.
+            </p>
+            <p>
+                A displayed quote is therefore time-sensitive. A screen may show a price that
+                has changed by the time an order reaches the matching engine. Reliable analysis
+                distinguishes the timestamp of a quote, the timestamp of an order, the execution
+                time and the time at which a data feed reports the event.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="safeguards">
+            <h2>10 · Market safeguards and venue differences</h2>
+            <p>
+                Trading venues use controls to manage operational errors, extreme price movements
+                and risks created by automated order flow. Their exact design and availability
+                vary. A control that exists on one exchange may not exist, or may operate
+                differently, on another.
+            </p>
+            <div class="exchange-scroll">
+                <table class="exchange-table">
+                    <thead><tr><th>Control</th><th>Purpose</th><th>Questions to ask</th></tr></thead>
+                    <tbody>
+                        <tr><td>Price bands / price protection</td><td>Limit executions or order acceptance outside defined price ranges.</td><td>How are reference prices and thresholds determined? Can an order be partially filled?</td></tr>
+                        <tr><td>Trading halt / auction</td><td>Pause continuous matching or move trading into an auction process.</td><td>What triggers the event, and how are orders treated during the transition?</td></tr>
+                        <tr><td>Self-trade prevention</td><td>Prevent or manage executions between orders associated with the same participant or account group.</td><td>Which order is cancelled or reduced when a self-match is detected?</td></tr>
+                        <tr><td>Order throttling / rate limits</td><td>Control message rates and protect venue infrastructure.</td><td>What happens when a client exceeds limits or loses connectivity?</td></tr>
+                        <tr><td>Cancel-on-disconnect / kill function</td><td>Provide a way to cancel eligible resting orders after a connection failure or emergency event.</td><td>Which order categories are covered, and how quickly does the control take effect?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                These mechanisms are not guarantees against loss or technical failure. They are
+                components of a venue's operational design. A researcher should consult the
+                current rulebook, product specifications and incident procedures rather than
+                infer safeguards from the appearance of the trading interface.
+            </p>
+            <p>
+                The Nasdaq market model is a useful example of how a venue documents trading
+                phases, order handling, market data and safeguards such as circuit breakers,
+                order throttling and self-match prevention. Its rules apply to the products and
+                market segments covered by that document; they should not be assumed to describe
+                every crypto exchange.
+            </p>
+        </section>
+
+        <section class="cex-section-panel" id="evaluation">
+            <h2>11 · How to examine a trading venue</h2>
+            <p>
+                A careful comparison begins with the rules and evidence behind the interface.
+                The checklist below can be used when researching a centralized order-book venue
+                or a platform that combines several execution models.
+            </p>
+            <ol>
+                <li><strong>Identify the market:</strong> record the exact trading pair, product, venue and legal entity responsible for the service.</li>
+                <li><strong>Read the rulebook:</strong> identify supported order types, time-in-force instructions, tick and lot sizes, and order acceptance rules.</li>
+                <li><strong>Understand matching:</strong> establish whether the venue uses price-time, pro-rata, hybrid allocation, auctions or another method.</li>
+                <li><strong>Check partial-fill handling:</strong> determine what happens to any remaining quantity after an execution attempt.</li>
+                <li><strong>Inspect market data:</strong> establish whether data is aggregated by price level or published order by order, how timestamps are assigned and whether hidden quantity is excluded.</li>
+                <li><strong>Review protections:</strong> locate price controls, trading halts, self-trade prevention, rate limits and emergency procedures.</li>
+                <li><strong>Separate trading from settlement:</strong> determine where executions are recorded and how the resulting balances or assets are delivered.</li>
+                <li><strong>Record the evidence date:</strong> rules, fees, system parameters and market conditions can change. Save the version and date used for the analysis.</li>
+            </ol>
+            <div class="exchange-note">
+                <h3>Research discipline</h3>
+                <p>
+                    Prefer official rulebooks, technical specifications, market-data documentation
+                    and regulator materials. Distinguish a venue's own description from an
+                    independently verified fact. If a rule or implementation detail cannot be
+                    confirmed, state that limitation instead of filling the gap with an assumption.
+                </p>
+            </div>
+        </section>
+
+        <section class="cex-section-panel" id="takeaways">
+            <h2>12 · Key takeaways</h2>
+            <ul>
+                <li>An order book records eligible outstanding buy and sell interest under a venue's display rules.</li>
+                <li>The best bid and best ask define the quoted spread; the last traded price and midpoint are different reference points.</li>
+                <li>Market orders seek available liquidity but do not guarantee a fixed execution price. Limit orders constrain price but may not execute.</li>
+                <li>A matching engine applies the venue's rules to determine which orders interact, in what sequence and at what price.</li>
+                <li>Price-time priority is common, but pro-rata, hybrid and auction allocation methods also exist.</li>
+                <li>Partial fills are normal when the available opposite-side quantity is smaller than the incoming order.</li>
+                <li>Maker and taker describe how an order interacts with the book, not a permanent identity of the participant.</li>
+                <li>Spread, depth, volume, volatility and resiliency describe different aspects of market quality and should not be treated as interchangeable.</li>
+                <li>Order-book data is time-sensitive and incomplete; visible orders can change before execution.</li>
+                <li>The authoritative details are found in each venue's current rules and technical documentation.</li>
+            </ul>
+            <div class="exchange-note">
+                <h3>Central idea</h3>
+                <p>
+                    A market price is the visible result of a continuous rule-governed process.
+                    To understand a trade, follow the order: how it was submitted, how it was
+                    ranked, which liquidity it met, how much was filled and how the venue
+                    recorded the result.
+                </p>
+            </div>
+        </section>
+
+        <section class="cex-section-panel" id="glossary">
+            <h2>13 · Glossary</h2>
+            <p><strong>Ask / offer:</strong> a displayed or submitted intention to sell at a specified price.</p>
+            <p><strong>Bid:</strong> a displayed or submitted intention to buy at a specified price.</p>
+            <p><strong>Bid–ask spread:</strong> the difference between the best ask and the best bid.</p>
+            <p><strong>Central limit order book (CLOB):</strong> a venue mechanism that organises buy and sell limit orders and matches eligible orders according to defined rules.</p>
+            <p><strong>Depth:</strong> the quantity of available orders at or across specified price levels.</p>
+            <p><strong>Execution:</strong> the matching of compatible orders to create a trade.</p>
+            <p><strong>FIFO:</strong> first in, first out; a time-priority method for orders that share the same applicable price priority.</p>
+            <p><strong>Iceberg / reserve order:</strong> an order that displays only part of its total quantity under venue-specific rules.</p>
+            <p><strong>Limit order:</strong> an instruction to buy or sell only at a specified price or better.</p>
+            <p><strong>Market order:</strong> an instruction seeking execution against available liquidity at the best prices available under the venue's rules.</p>
+            <p><strong>Matching engine:</strong> software that applies a venue's rules to determine which orders execute.</p>
+            <p><strong>Maker:</strong> an order that adds resting liquidity to the book.</p>
+            <p><strong>Midpoint:</strong> the arithmetic midpoint between the best bid and best ask; a reference value, not necessarily an executable price.</p>
+            <p><strong>Partial fill:</strong> an execution of less than the full quantity of an order.</p>
+            <p><strong>Price discovery:</strong> the process through which trading and information are reflected in market prices.</p>
+            <p><strong>Price-time priority:</strong> an allocation method that ranks better prices first and earlier orders first among orders at the same price.</p>
+            <p><strong>Pro-rata allocation:</strong> a method that allocates available execution quantity among eligible orders according to defined proportional rules.</p>
+            <p><strong>Spread:</strong> the difference between the best available selling and buying quotes.</p>
+            <p><strong>Taker:</strong> an order that executes against resting liquidity in the book.</p>
+            <p><strong>Tick size:</strong> the minimum permitted price increment for an instrument on a venue.</p>
+            <p><strong>Time-in-force:</strong> an instruction defining how long an order remains active or how unfilled quantity is handled.</p>
+        </section>
+
+        <section class="cex-section-panel exchange-sources" id="sources">
+            <h2>14 · Sources and further reading</h2>
+            <p>
+                These primary and official materials support the market-structure concepts
+                discussed above. They describe particular markets or venues; their rules should
+                not be generalised to every exchange or trading product.
+            </p>
+            <ul>
+                <li><a href="https://www.coinbase.com/legal/trading_rules" target="_blank" rel="noopener noreferrer">Coinbase Exchange — Trading Rules</a>. Order types, time-in-force instructions, matching engine, order priority and execution.</li>
+                <li><a href="https://www.nasdaq.com/docs/2026/09/14/NEQD-Market-Model-3.3.0.pdf" target="_blank" rel="noopener noreferrer">Nasdaq Derivatives Markets — Market Model &amp; Functionality (Revision 3.3.0, effective 14 September 2026)</a>. Trading phases, order handling, matching methods, market data and safeguards.</li>
+                <li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14" target="_blank" rel="noopener noreferrer">U.S. Securities and Exchange Commission, Investor.gov — Understanding Order Types</a>. General explanations of market, limit and stop orders; venue-specific details may differ.</li>
+                <li><a href="https://support.kraken.com/articles/7570598822932-market-and-limit-orders" target="_blank" rel="noopener noreferrer">Kraken Support — Market and Limit Orders</a>. Crypto-market explanation of limit and market order behaviour.</li>
+                <li><a href="https://www.cftc.gov/IndustryOversight/TradingOrganizations/DCMs/index.htm" target="_blank" rel="noopener noreferrer">U.S. Commodity Futures Trading Commission — Designated Contract Markets</a>. Regulatory context and exchange oversight resources.</li>
+            </ul>
+            <p>
+                Before final publication, source links and document versions should be checked
+                again. Venue-specific examples in this article are illustrative descriptions of
+                published rules, not endorsements or recommendations.
+            </p>
+        </section>
+
+        <footer class="cex-section-panel cex-brand-footer">
+            <p><strong>CRYPTO ATLAS · EXCHANGE CONTINENT</strong></p>
+            <p>Previous studies: <a href="centralized-exchanges-cex.html">01 · Centralized Exchanges (CEX)</a> · <a href="decentralized-exchanges-dex.html">02 · Decentralized Exchanges (DEX)</a></p>
+            <p>Related study: <a href="exchange-continent-overview.html">How Digital Asset Markets Are Organised</a></p>
+            <p>Next research territory: <strong>04 · Liquidity, Market Makers &amp; Aggregators</strong></p>
+            <p>This study focuses on order-book mechanics and market microstructure. It complements the Exchange Continent overview and the CEX and DEX architecture studies rather than replacing them.</p>
+        </footer>
+    </div>
+</main>
+</body>
+</html>
