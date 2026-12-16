@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decentralized Exchanges (DEX) | Crypto Atlas</title>
+<meta name="description" content="A Crypto Atlas research study of decentralized exchange protocol execution, user authority, governance, decentralization, security and dependencies.">
+<link href="../style.css" rel="stylesheet">
+<link href="../css/ecosystem.css" rel="stylesheet">
+<style>
+/* DEX RESEARCH PAGE — MATCHES THE EXISTING CEX RESEARCH DESIGN */
+.cex-research-content{display:grid;gap:22px;margin:45px auto 70px;max-width:1200px;padding:0 24px}
+.cex-toc-panel,.cex-section-panel{padding:30px;border:1px solid rgba(198,155,85,.65);border-radius:10px;background:linear-gradient(135deg,#173b3d,#102a32);box-shadow:0 7px 20px rgba(0,0,0,.13);color:#d0dddd}
+.cex-toc-panel h2,.cex-section-panel>h2{margin:0 0 22px;color:#f2d49a;font-family:Georgia,serif;font-size:23px;line-height:1.4;letter-spacing:1.5px}
+.cex-section-panel h3{margin-top:25px;color:#d6b775;font-family:Georgia,serif;font-size:18px}
+.cex-section-panel p,.cex-section-panel li,.cex-toc-panel li{color:#d0dddd;font-size:15px;line-height:1.85}
+.cex-section-panel p{margin:14px 0}.cex-section-panel strong{color:#f2d49a}
+.cex-toc-panel ol{padding-left:24px;margin-bottom:0}.cex-toc-panel li{margin:7px 0}
+.cex-toc-panel a,.cex-section-panel a{color:#83d9cf;text-decoration:underline;text-underline-offset:3px}
+.cex-toc-panel a:hover,.cex-section-panel a:hover{color:#f2d49a}
+.cex-article-intro{position:relative;max-width:1200px;margin:25px auto 0;padding:68px 38px 58px;border:1px solid #c6a568;border-radius:10px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(131,217,207,.20),transparent 48%),radial-gradient(circle at 50% 100%,rgba(67,150,133,.34),transparent 58%),linear-gradient(135deg,#1b4948 0%,#12343d 58%,#183b46 100%);color:#d0dddd}
+.cex-article-intro:before,.cex-article-intro:after{content:"";position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(214,183,117,.72),transparent)}
+.cex-article-intro:before{top:18px}.cex-article-intro:after{bottom:18px}
+.cex-article-kicker{display:inline-block;padding:8px 14px;border:1px solid rgba(214,183,117,.72);border-radius:3px;background:rgba(18,52,61,.72);color:#e4c987!important;letter-spacing:2.5px}
+.cex-article-intro h1{margin:10px 0 0;color:#f2d49a;font-family:Georgia,serif;font-size:clamp(30px,5vw,46px);line-height:1.2}
+.cex-article-intro h2{max-width:900px;margin:18px auto 20px;color:#f4f1e8;font-family:Georgia,serif;font-size:clamp(19px,3vw,25px);line-height:1.45}
+.cex-article-intro>p:not(.bitcoin-world-label){max-width:820px;margin:22px auto;color:#d0e1df;line-height:1.8}
+.cex-article-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.cex-article-tags span{padding:7px 11px;border:1px solid rgba(198,165,104,.78);background:rgba(11,39,47,.56);color:#e7cc94;font-size:11px;letter-spacing:.08em}
+.cex-section-panel .term{color:#f2d49a;font-weight:bold}
+.cex-section-panel .exchange-note{border-left:3px solid #c69b55;background:rgba(255,255,255,.045)}
+.cex-section-panel.exchange-sources{margin-top:0;padding-top:30px;border-top:1px solid rgba(198,155,85,.65)}
+.cex-section-panel.exchange-sources ul{padding-left:24px;margin:18px 0 0}.cex-section-panel.exchange-sources li{margin:10px 0;overflow-wrap:anywhere}
+.cex-brand-footer{text-align:center;background:linear-gradient(135deg,#102a32,#0b2028)}
+.cex-brand-footer p:first-child{color:#f2d49a;font-family:Georgia,serif;font-size:13px;letter-spacing:2px}
+.cex-brand-footer p:last-child{max-width:900px;margin:12px auto 0;color:#b8c9c8;font-size:13px;line-height:1.75}
+@media(max-width:700px){.cex-research-content{gap:15px;margin-top:30px;padding:0 12px}.cex-toc-panel,.cex-section-panel{padding:23px 18px}.cex-toc-panel h2,.cex-section-panel>h2{font-size:20px}.cex-article-intro{margin:15px 12px 0;padding:48px 18px}.cex-article-intro:before,.cex-article-intro:after{left:8%;right:8%}.cex-article-kicker{font-size:10px;line-height:1.7;letter-spacing:1.5px}.cex-article-intro h2{line-height:1.4}.cex-article-tags span{font-size:10px}.cex-section-panel p,.cex-section-panel li,.cex-toc-panel li{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="ecosystem-header"><nav aria-label="Main navigation" class="ecosystem-nav"><a class="ecosystem-brand" href="../index.html">CRYPTO ATLAS</a><div class="ecosystem-nav-links"><a href="../index.html">HOME</a><a href="../news.html">NEWS</a><a href="../education/index.html">EDUCATION</a><a href="index.html">ECOSYSTEM</a></div></nav></header>
+<main class="bitcoin-world-page">
+<section class="cex-article-intro"><p class="bitcoin-world-label cex-article-kicker">CRYPTO ATLAS ECOSYSTEM · EXCHANGE CONTINENT · RESEARCH 02</p><h1>DECENTRALIZED EXCHANGES (DEX)</h1><h2 class="cex-chapter-heading">Inside the Protocol: Execution, Control, Governance and Decentralization</h2><p>Examine how decentralized exchange protocols execute trades, where users retain authority, how governance and administrative permissions work, and which technical dependencies shape the system's real level of decentralization.</p><div class="bitcoin-world-meta cex-article-tags"><span>PROTOCOL EXECUTION</span><span>USER AUTHORITY</span><span>GOVERNANCE</span><span>DECENTRALIZATION</span><span>SECURITY &amp; DEPENDENCIES</span></div></section>
+<div class="cex-research-content">
+
+<div class="cex-section-panel exchange-note">
+<strong>How to read this study</strong>
+<p>This article examines how a decentralized exchange is organised and where control may remain. It is not a step-by-step trading guide or an endorsement of any particular protocol. The aim is to distinguish what a protocol does on-chain from what its interface, administrators, governance participants and supporting infrastructure may do.</p>
+</div>
+<nav aria-label="Research contents" class="cex-toc-panel">
+<h2>Contents</h2>
+<ol>
+<li><a href="#protocol">From trading interface to protocol</a></li>
+<li><a href="#contracts">Smart contracts and execution</a></li>
+<li><a href="#liquidity">Different ways to organise trading</a></li>
+<li><a href="#user-control">The user's authority</a></li>
+<li><a href="#governance">Governance and administrative power</a></li>
+<li><a href="#decentralization">Measuring decentralization</a></li>
+<li><a href="#dependencies">Security and dependencies</a></li>
+<li><a href="#research">A framework for examining a DEX</a></li>
+<li><a href="#conclusion">Key takeaways</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#sources">Sources and further reading</a></li>
+</ol>
+</nav>
+<section class="cex-section-panel" id="protocol">
+<h2 class="cex-chapter-heading">01 · From trading interface to protocol</h2>
+<p>A decentralized exchange, commonly called a <span class="term">DEX</span>, is a system that enables users to exchange digital assets through blockchain-based software. Instead of relying on one exchange operator to maintain the entire trading and settlement process, a DEX uses smart contracts and blockchain transactions to perform at least some essential functions.</p>
+<p>The word “decentralized” describes an arrangement of control; it does not automatically describe every part of the product. A website may be operated by one company, while the contracts that execute trades are deployed on a public blockchain. A protocol may be non-custodial for ordinary swaps but still have administrators who can change certain parameters or pause particular functions.</p>
+<p>It is therefore useful to separate three layers:</p>
+<ul>
+<li><strong>The interface:</strong> the website, application or wallet experience through which a user prepares an action.</li>
+<li><strong>The protocol:</strong> the smart contracts and rules that determine how an operation is processed.</li>
+<li><strong>The settlement network:</strong> the blockchain that orders, validates and records the transaction.</li>
+</ul>
+<p>These layers can be controlled by different parties. Studying a DEX means examining how they connect, not simply reading the label on its website.</p>
+<p>For a broader introduction to exchange types and market structure, see the <a href="exchange-continent-overview.html">Exchange Continent overview</a>. The earlier study of <a href="centralized-exchanges-cex.html">Centralized Exchanges (CEX)</a> examines the intermediary model for comparison.</p>
+</section>
+<section class="cex-section-panel" id="contracts">
+<h2 class="cex-chapter-heading">02 · Smart contracts and execution</h2>
+<p>Smart contracts are programs deployed on a blockchain. A DEX can use them to enforce the rules of an exchange operation: which assets may be transferred, what conditions must be met, how the result is calculated, and where the assets should go when execution succeeds.</p>
+<p>When a user submits an on-chain action, the blockchain processes the transaction according to the contract code and the network's consensus rules. The contract does not understand the user's intentions in a human sense. It executes the instructions and conditions encoded in the program.</p>
+<h3>Deployment does not answer every control question</h3>
+<p>Some contracts are designed to be difficult or impossible to change after deployment. Others use upgrade mechanisms that allow designated parties to replace implementation code or alter selected parameters. Neither pattern alone proves that a project is safe or unsafe. The important questions are practical:</p>
+<ul>
+<li>Can the contract logic be upgraded?</li>
+<li>Who holds the authority to approve an upgrade?</li>
+<li>Can an administrator pause trading or restrict a function?</li>
+<li>Are there time delays, public notices or other checks before a change takes effect?</li>
+<li>Can users independently inspect the deployed contracts and their permissions?</li>
+</ul>
+<p>These questions reveal where discretion remains. A protocol may automate execution while retaining human or organisational control over upgrades and emergency actions.</p>
+<p>For the technical foundations of contract execution and virtual machines, continue to <a href="smart-contracts-virtual-machines.html">Smart Contracts &amp; Virtual Machines</a>. Ethereum's documentation also provides an introduction to <a href="https://ethereum.org/developers/docs/smart-contracts/" rel="noopener noreferrer" target="_blank">smart contracts</a>.</p>
+</section>
+<section class="cex-section-panel" id="liquidity">
+<h2 class="cex-chapter-heading">03 · Different ways to organise trading</h2>
+<p>DEX protocols do not all organise trading in the same way. Their architecture determines how a trade is matched or priced, what information is stored on-chain, and which external components may be involved.</p>
+<h3>Automated market makers</h3>
+<p>An <span class="term">automated market maker (AMM)</span> uses a set of programmed rules to quote or calculate an exchange price from available liquidity. In many designs, liquidity is held in smart-contract pools rather than in a conventional central limit order book. The contract applies the pool's pricing logic when a swap is executed.</p>
+<h3>On-chain order books</h3>
+<p>An order-book design represents bids and offers as orders. Depending on the protocol, placing, changing or cancelling orders may require blockchain transactions. This can make the order state publicly verifiable, while also making transaction costs and network capacity important design considerations.</p>
+<h3>Hybrid execution designs</h3>
+<p>Some systems combine off-chain components with on-chain settlement. For example, orders may be collected or matched outside the blockchain, while the final asset exchange is settled through smart contracts. This can change the speed and cost profile, but it also means the researcher must identify which component is responsible for each step.</p>
+<p>These are architectural categories, not a ranking of quality. The detailed mechanics of AMMs, liquidity pools, order books, routing, slippage and market microstructure are examined separately in the <a href="exchange-continent-overview.html">Exchange Continent overview</a> and its related research topics. This article focuses on what each design implies for control and verification.</p>
+</section>
+<section class="cex-section-panel" id="user-control">
+<h2 class="cex-chapter-heading">04 · The user's authority</h2>
+<p>Many DEXs are described as <span class="term">non-custodial</span>: users interact with the protocol from a wallet rather than depositing assets into an exchange account controlled by a central operator. This can reduce dependence on an intermediary, but it does not remove every risk or responsibility.</p>
+<p>A wallet usually holds or controls the cryptographic keys used to authorise transactions. When a user interacts with a DEX, the wallet asks the user to review and sign a transaction or message. The signature is evidence that the relevant key authorised the action; it is not a guarantee that the action is beneficial, reversible or free of risk.</p>
+<h3>Token approvals matter</h3>
+<p>For some token standards and DEX designs, a user first grants a smart contract permission to transfer a specified token amount. This permission is commonly called an <span class="term">allowance</span> or token approval. Depending on the token and approval method, permission may be limited to an amount or may be set very broadly.</p>
+<p>A user should understand which contract is receiving permission, what asset is covered, how much may be transferred and whether the approval remains active after the intended operation. A familiar interface does not replace checking the transaction details.</p>
+<p>Readers who need the underlying concepts can review <a href="../education/what-is-a-crypto-wallet.html">What Is a Crypto Wallet?</a> and <a href="../education/what-is-a-crypto-transaction.html">What Is a Crypto Transaction?</a>.</p>
+</section>
+<section class="cex-section-panel" id="governance">
+<h2 class="cex-chapter-heading">05 · Governance and administrative power</h2>
+<p>Some DEX ecosystems use governance processes to decide how a protocol should develop. Governance may involve token-based voting, delegated voting, public proposals or other mechanisms. However, the existence of a governance token does not by itself establish that token holders control every important decision.</p>
+<p>To understand governance in practice, distinguish between the formal process and the technical permissions that can actually change the system.</p>
+<h3>Questions to investigate</h3>
+<ul>
+<li><strong>Proposal:</strong> who is allowed to submit a proposal, and what requirements must it meet?</li>
+<li><strong>Voting:</strong> who can vote, how is voting power measured, and can voting power be delegated?</li>
+<li><strong>Execution:</strong> does an approved proposal execute automatically, or must another actor carry it out?</li>
+<li><strong>Administration:</strong> do multisignature wallets, administrators or emergency councils retain special permissions?</li>
+<li><strong>Transparency:</strong> are proposals, votes, execution transactions and permission changes publicly recorded?</li>
+</ul>
+<p>Governance can be distributed in one area and concentrated in another. For example, a community may vote on fee parameters while a small administrator group retains the ability to upgrade contracts. The real distribution of authority must be established from the protocol's documented permissions and on-chain records.</p>
+</section>
+<section class="cex-section-panel" id="decentralization">
+<h2 class="cex-chapter-heading">06 · Measuring decentralization</h2>
+<p>Decentralization is not a single switch that is either on or off. It is more useful to examine several dimensions separately.</p>
+<ul>
+<li><strong>Execution:</strong> are trades executed by publicly deployed contracts, or does a central operator have discretion over execution?</li>
+<li><strong>Custody:</strong> do users retain control of their assets, or must they entrust them to an operator?</li>
+<li><strong>Governance:</strong> who can propose, approve and implement changes?</li>
+<li><strong>Development:</strong> who maintains the code, chooses releases and controls critical repositories or deployment processes?</li>
+<li><strong>Infrastructure:</strong> does access depend on a single website, API, relayer, sequencer, RPC provider or other service?</li>
+</ul>
+<p>A protocol can be decentralised in one dimension and relatively centralised in another. A public smart contract may be independently accessible, while the most convenient website is operated by one organisation. A governance process may be open, while a critical upgrade key remains concentrated.</p>
+<p>For that reason, avoid describing a DEX as “fully decentralized” unless the claim is carefully defined and supported by evidence. A more precise description identifies which functions are distributed, which remain permissioned and who holds the relevant authority.</p>
+</section>
+<section class="cex-section-panel" id="dependencies">
+<h2 class="cex-chapter-heading">07 · Security and dependencies</h2>
+<p>A DEX is not just one smart contract. It may depend on token contracts, price oracles, bridges, wallet software, front-end hosting, external data services and the underlying blockchain. A weakness in one dependency can affect the user experience or the protocol's operation.</p>
+<p>Security research should therefore map the system's permissions and dependencies rather than rely only on a headline such as “audited” or “decentralized”. An audit is a review performed within a defined scope and at a particular point in time. It is useful evidence, but it is not a guarantee that a system contains no vulnerabilities or that later changes have also been reviewed.</p>
+<p>Useful evidence may include published contract addresses, verified source code, audit reports, upgrade history, administrator permissions, incident disclosures and records of governance execution. These materials help distinguish documented facts from marketing descriptions.</p>
+<p>For contract-development and access-control concepts, consult the <a href="https://docs.openzeppelin.com/contracts/" rel="noopener noreferrer" target="_blank">OpenZeppelin Contracts documentation</a> and its reference on <a href="https://docs.openzeppelin.com/contracts/5.x/api/access" rel="noopener noreferrer" target="_blank">access control</a>.</p>
+</section>
+<section class="cex-section-panel" id="research">
+<h2 class="cex-chapter-heading">08 · A framework for examining a DEX</h2>
+<p>A careful study can begin with a small set of verifiable questions. The purpose is not to produce a single decentralization score, but to build a transparent picture of how the system works.</p>
+<ol>
+<li><strong>Identify the contracts.</strong> Find the official contract addresses and check whether their source code is verified on the relevant blockchain explorer.</li>
+<li><strong>Trace the user action.</strong> Determine which wallet signature, token approval and blockchain transaction are required.</li>
+<li><strong>Inspect permissions.</strong> Identify upgrade keys, pause controls, privileged roles and other administrative powers.</li>
+<li><strong>Read governance records.</strong> Compare written governance rules with actual proposals, votes and executed changes.</li>
+<li><strong>Map dependencies.</strong> Record the role of interfaces, APIs, oracles, bridges and other external services.</li>
+<li><strong>Check the evidence date.</strong> Contract permissions and governance arrangements can change. Record when the information was checked.</li>
+</ol>
+<p>Where evidence is unavailable, say so. Do not treat an absence of public information as proof that a permission or dependency does not exist.</p>
+</section>
+<section class="cex-section-panel" id="conclusion">
+<h2 class="cex-chapter-heading">09 · Key takeaways</h2>
+<ul>
+<li>A DEX uses blockchain-based software to perform some or all of the functions involved in exchanging digital assets.</li>
+<li>The interface, protocol and settlement network are separate layers and may be controlled by different parties.</li>
+<li>Smart contracts automate execution, but upgrade and emergency permissions may preserve administrative control.</li>
+<li>Non-custodial interaction can leave users in control of their keys while still requiring careful review of signatures and token approvals.</li>
+<li>Governance tokens and public voting do not automatically prove that authority is widely distributed.</li>
+<li>Decentralization should be assessed across execution, custody, governance, development and infrastructure.</li>
+<li>Reliable analysis distinguishes verified technical evidence from project claims and promotional language.</li>
+</ul>
+<div class="note">
+<strong>Central idea</strong>
+<p>A DEX should not be judged by its name or interface alone. To understand its real structure, follow the execution process, inspect permissions, identify dependencies and establish who can make consequential decisions.</p>
+</div>
+</section>
+<section class="cex-section-panel" id="glossary">
+<h2 class="cex-chapter-heading">10 · Glossary</h2>
+<p><strong>DEX (Decentralized Exchange):</strong> a blockchain-based system for exchanging digital assets without relying on a single central exchange operator for every function.</p>
+<p><strong>Smart contract:</strong> program code deployed on a blockchain and executed according to the network's rules.</p>
+<p><strong>AMM (Automated Market Maker):</strong> a trading design that uses programmed rules to determine prices or execute swaps against available liquidity.</p>
+<p><strong>Liquidity:</strong> the ability to exchange an asset without causing an excessive change in its price.</p>
+<p><strong>Non-custodial:</strong> an arrangement in which users retain control of the keys that authorise movement of their assets.</p>
+<p><strong>Token approval / allowance:</strong> permission granted to a contract or address to transfer a user's tokens under specified conditions.</p>
+<p><strong>Governance:</strong> the procedures and powers through which protocol decisions are proposed, approved and implemented.</p>
+<p><strong>Upgradeability:</strong> the ability to change a contract system's implementation or behaviour after its initial deployment.</p>
+<p><strong>Multisignature (multisig):</strong> an arrangement that requires approvals from multiple keys or signers before an action can be authorised.</p>
+</section>
+<section class="cex-section-panel exchange-sources" id="sources">
+<h2 class="cex-chapter-heading">11 · Sources and further reading</h2>
+<p>The following technical documentation is provided as a starting point for checking concepts and protocol design. It does not imply endorsement of any project.</p>
+<ul>
+<li><a href="https://ethereum.org/developers/docs/smart-contracts/" rel="noopener noreferrer" target="_blank">Ethereum.org — Smart Contracts</a></li>
+<li><a href="https://ethereum.org/developers/docs/dapps/" rel="noopener noreferrer" target="_blank">Ethereum.org — Decentralized Applications (dapps)</a></li>
+<li><a href="https://developers.uniswap.org/docs/" rel="noopener noreferrer" target="_blank">Uniswap — Developer Documentation</a></li>
+<li><a href="https://docs.curve.finance/" rel="noopener noreferrer" target="_blank">Curve — Documentation</a></li>
+<li><a href="https://docs.openzeppelin.com/contracts/" rel="noopener noreferrer" target="_blank">OpenZeppelin — Contracts Documentation</a></li>
+<li><a href="https://docs.openzeppelin.com/contracts/5.x/api/access" rel="noopener noreferrer" target="_blank">OpenZeppelin — Access Control</a></li>
+</ul>
+<p class="small">Before publication, each source should be checked again and any protocol-specific statements should be supported by the relevant primary documentation or on-chain evidence.</p>
+</section>
+<footer class="cex-section-panel cex-brand-footer"><p><strong>CRYPTO ATLAS · EXCHANGE CONTINENT</strong></p><p>Previous study: <a href="centralized-exchanges-cex.html">01 · Centralized Exchanges (CEX)</a></p><p>Related map: <a href="exchange-continent-overview.html">Exchange Continent Overview</a></p><p>Research direction: <strong>02 · Decentralized Exchanges (DEX)</strong></p><p>This study examines protocol architecture and control. It complements the Exchange Continent overview rather than repeating its detailed treatment of liquidity models, routing and market microstructure.</p></footer>
+
+</div>
+</main>
+</body>
+</html>
