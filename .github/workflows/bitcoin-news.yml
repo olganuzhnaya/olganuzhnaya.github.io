@@ -22,10 +22,14 @@ jobs:
         with:
           python-version: "3.x"
 
+            
       - name: Fetch official Bitcoin Core releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python - <<'PY'
           import json
+          import os
           import urllib.request
           from pathlib import Path
 
@@ -35,7 +39,8 @@ jobs:
               url,
               headers={
                   "Accept": "application/vnd.github+json",
-                  "User-Agent": "Crypto-Atlas-News"
+                  "User-Agent": "Crypto-Atlas-News",
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}"
               }
           )
 
@@ -72,6 +77,7 @@ jobs:
 
           print(f"Successfully collected {len(items)} releases.")
           PY
+
 
       
       - name: Save changes if needed
