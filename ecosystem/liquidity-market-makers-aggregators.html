@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquidity, Market Makers &amp; Aggregators | Crypto Atlas</title>
+    <meta name="description" content="A research study of market liquidity, market makers, liquidity providers, depth, price impact, slippage, routing, aggregators and solver-based execution across digital-asset markets.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/ecosystem.css">
+    <style>
+        .cex-research-content { display:grid; gap:22px; margin-top:45px; }
+        .cex-toc-panel,.cex-section-panel {
+            padding:30px; border:1px solid rgba(198,155,85,.65); border-radius:10px;
+            background:linear-gradient(135deg,#173b3d,#102a32);
+            box-shadow:0 7px 20px rgba(0,0,0,.13); color:#d0dddd;
+        }
+        .cex-toc-panel h2,.cex-section-panel>h2 {
+            margin:0 0 22px; color:#f2d49a; font-family:Georgia,serif;
+            font-size:23px; line-height:1.4; letter-spacing:1.5px;
+        }
+        .cex-section-panel h3 { margin-top:25px; color:#d6b775; font-family:Georgia,serif; font-size:18px; }
+        .cex-section-panel p,.cex-section-panel li,.cex-toc-panel li { color:#d0dddd; font-size:15px; line-height:1.85; }
+        .cex-section-panel p { margin:14px 0; }
+        .cex-section-panel strong { color:#f2d49a; }
+        .cex-toc-panel ol { padding-left:24px; margin-bottom:0; }
+        .cex-toc-panel li { margin:7px 0; }
+        .cex-toc-panel a,.cex-section-panel a { color:#83d9cf; text-decoration:underline; text-underline-offset:3px; }
+        .cex-toc-panel a:hover,.cex-section-panel a:hover { color:#f2d49a; }
+        .exchange-table { width:100%; border-collapse:collapse; margin:18px 0; color:#d0dddd; font-size:14px; }
+        .exchange-table th,.exchange-table td { padding:12px; border:1px solid rgba(198,155,85,.45); text-align:left; vertical-align:top; line-height:1.65; }
+        .exchange-table th { color:#f2d49a; background:rgba(255,255,255,.06); }
+        .exchange-scroll { overflow-x:auto; }
+        .exchange-note { margin:25px 0; padding:22px; border-left:3px solid #c69b55; background:rgba(255,255,255,.045); }
+        .exchange-note h3 { margin-top:0; color:#f2d49a; }
+        .exchange-diagram { margin:22px 0; padding:18px; border:1px solid rgba(198,155,85,.35); background:rgba(255,255,255,.025); text-align:center; line-height:1.9; }
+        .exchange-diagram strong { color:#f2d49a; }
+        .exchange-sources { margin-top:0; padding-top:30px; border-top:1px solid rgba(198,155,85,.65); }
+        .exchange-sources h2 { color:#f2d49a; }
+        .exchange-sources ul { padding-left:24px; margin:18px 0 0; }
+        .exchange-sources li { margin:10px 0; overflow-wrap:anywhere; }
+        .cex-brand-footer { margin-top:0; text-align:center; border-color:rgba(198,155,85,.45); background:linear-gradient(135deg,#102a32,#0b2028); }
+        .cex-brand-footer p:first-child { color:#f2d49a; font-family:Georgia,serif; font-size:13px; letter-spacing:2px; }
+        .cex-brand-footer p:last-child { max-width:900px; margin:12px auto 0; color:#b8c9c8; font-size:13px; line-height:1.75; }
+        @media(max-width:700px) { .cex-toc-panel,.cex-section-panel { padding:21px; } .exchange-table { min-width:650px; } }
+    </style>
+</head>
+<body>
+<header class="ecosystem-header">
+    <nav class="ecosystem-nav" aria-label="Main navigation">
+        <a class="ecosystem-brand" href="../index.html">CRYPTO ATLAS</a>
+        <div class="ecosystem-nav-links">
+            <a href="../index.html">HOME</a><a href="../news.html">NEWS</a>
+            <a href="../education/index.html">EDUCATION</a><a href="index.html">ECOSYSTEM</a>
+        </div>
+    </nav>
+</header>
+<main class="bitcoin-world-page">
+<section class="bitcoin-world-intro">
+    <p class="bitcoin-world-label">CRYPTO ATLAS ECOSYSTEM · REGION 03 · RESEARCH STUDY 04</p>
+    <h1>LIQUIDITY, MARKET MAKERS &amp; AGGREGATORS</h1>
+    <h2>Where Market Liquidity Comes From — and How Trades Find It</h2>
+    <p>This study examines the supply, distribution and use of liquidity across digital-asset markets. It follows the economic roles of market makers and liquidity providers, the quality of available liquidity, and the systems that search across venues and pools to execute trades.</p>
+    <div class="bitcoin-world-meta"><span>LIQUIDITY PROVISION</span><span>MARKET MAKING</span><span>PRICE IMPACT</span><span>ROUTING &amp; AGGREGATION</span></div>
+</section>
+<div class="cex-research-content">
+<section class="cex-toc-panel">
+    <h2>RESEARCH CONTENTS</h2>
+    <ol>
+        <li><a href="#scope">Scope: liquidity as an economic resource</a></li>
+        <li><a href="#liquidity">What market liquidity means</a></li>
+        <li><a href="#market-makers">Market makers and the provision of immediacy</a></li>
+        <li><a href="#providers">Liquidity providers and capital in pools</a></li>
+        <li><a href="#depth">Depth, resilience and executable liquidity</a></li>
+        <li><a href="#costs">Spread, price impact and slippage</a></li>
+        <li><a href="#amm">How AMM liquidity responds to a trade</a></li>
+        <li><a href="#venues">Liquidity across centralized and decentralized venues</a></li>
+        <li><a href="#aggregators">Liquidity aggregators and routing</a></li>
+        <li><a href="#solvers">Intents, solvers and advanced execution</a></li>
+        <li><a href="#worked-example">Worked example: comparing execution paths</a></li>
+        <li><a href="#risks">Fragmentation, concentration and liquidity risk</a></li>
+        <li><a href="#evaluation">A framework for evaluating liquidity</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#sources">Sources and further reading</a></li>
+    </ol>
+</section>
+
+<section class="cex-section-panel" id="scope">
+    <h2>01 · Scope: liquidity as an economic resource</h2>
+    <p>Every market needs a way for participants with different intentions to exchange assets. Some participants want to trade immediately. Others are willing to wait, quote prices, commit capital or make their assets available to a trading mechanism. The interaction between this demand for execution and the supply of tradable assets is the economic subject of market liquidity.</p>
+    <p>This study begins where the previous order-book research ends. <strong>Order Books &amp; Market Microstructure</strong> explains how trading interest is represented, ranked and matched under venue rules. Here, the focus is different: who supplies the resources that make execution possible, how much liquidity is genuinely available, what it costs to access, and how a trade can be routed across several sources.</p>
+    <div class="exchange-note">
+        <h3>Boundary between the studies</h3>
+        <p>We will refer to bids, asks, spreads and order books when needed, but will not repeat the detailed mechanics of order types, matching engines or execution priority. Those subjects belong to the preceding study. This article investigates the economics and architecture of liquidity around those mechanisms.</p>
+    </div>
+    <p>The term <strong>liquidity</strong> is used in several contexts. It may describe how readily an asset can be exchanged, the quantity available at a particular price, capital deposited in a pool, or the capacity of a venue to absorb a trade. These meanings are related, but they are not interchangeable. A careful analysis must state which one it measures.</p>
+</section>
+
+<section class="cex-section-panel" id="liquidity">
+    <h2>02 · What market liquidity means</h2>
+    <p>Market liquidity describes the ability to buy or sell an asset in a reasonable quantity, within a reasonable time, without causing a substantial adverse change in its price. The definition combines several dimensions rather than relying on one statistic.</p>
+    <div class="exchange-scroll"><table class="exchange-table">
+        <thead><tr><th>Dimension</th><th>What it describes</th><th>Why it matters</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Tightness</strong></td><td>The cost of moving from a buy quote to a sell quote, commonly observed through the spread.</td><td>A wide spread can make immediate execution expensive.</td></tr>
+            <tr><td><strong>Depth</strong></td><td>The quantity available across relevant price levels or within a defined price range.</td><td>Depth indicates how much can potentially trade before the price moves materially.</td></tr>
+            <tr><td><strong>Immediacy</strong></td><td>How quickly a participant can execute a desired trade.</td><td>A market can have available interest but still be slow or difficult to access.</td></tr>
+            <tr><td><strong>Resilience</strong></td><td>How quickly prices and available liquidity recover after a trade or temporary imbalance.</td><td>Resilience helps distinguish persistent liquidity from a momentary snapshot.</td></tr>
+        </tbody>
+    </table></div>
+    <p>Trading volume is useful evidence of activity, but it is not a complete measure of liquidity. A market can report substantial turnover while offering limited depth at the moment a particular order arrives. Conversely, displayed resting volume can be modest while active quoting and rapid replenishment support repeated executions. Liquidity should therefore be assessed in relation to trade size, timing, price and market conditions.</p>
+    <p>Liquidity is also specific to an instrument and venue. A token may trade actively against one quote asset on one exchange and have much thinner markets elsewhere. Liquidity in a token pair cannot automatically be assumed to exist in another pair, on another chain or at another time.</p>
+</section>
+
+<section class="cex-section-panel" id="market-makers">
+    <h2>03 · Market makers and the provision of immediacy</h2>
+    <p>A <strong>market maker</strong> is a participant or firm that regularly offers to buy and sell an asset, using its own capital, inventory or access to funding to provide counterparties for incoming trading interest. In a conventional quoted market, a market maker may maintain two-sided prices so that another participant can trade without first finding an individual willing to take the opposite view.</p>
+    <p>The economic service is often described as <strong>immediacy</strong>: the ability to trade now rather than wait for a natural counterparty. A market maker takes on the risk of holding inventory and being exposed to price changes while waiting to offset or hedge a position.</p>
+    <h3>How the activity works</h3>
+    <ol>
+        <li><strong>Quote:</strong> the market maker publishes or communicates prices at which it is prepared to buy and sell, subject to the venue or agreement.</li>
+        <li><strong>Trade:</strong> another participant accepts one side of the quote, transferring the asset and the associated inventory risk.</li>
+        <li><strong>Manage inventory:</strong> the market maker monitors its net position, available capital, volatility and correlated exposures.</li>
+        <li><strong>Reprice or hedge:</strong> quotes may be adjusted, positions offset in another venue, or risk reduced through related instruments.</li>
+    </ol>
+    <h3>Where potential revenue comes from</h3>
+    <p>The bid–ask spread can compensate a market maker for providing immediacy and carrying risk. Depending on the market and business model, revenue may also be affected by venue rebates, fees, inventory gains or losses, hedging costs and the quality of execution. The spread is not a guaranteed profit: prices can move against the inventory, and informed order flow can make a quote costly to provide.</p>
+    <h3>Why quotes change</h3>
+    <p>Market makers consider volatility, the probability of adverse selection, inventory imbalance, funding costs, market connectivity and the reliability of reference prices. During periods of uncertainty, they may widen quotes, reduce quoted size or withdraw. The result can be a sudden reduction in available liquidity precisely when participants most want to trade.</p>
+    <div class="exchange-note">
+        <h3>Important distinction</h3>
+        <p>Market making is an activity and business function, not simply a label for anyone who places a limit order. A participant can occasionally add liquidity without operating a market-making business. Conversely, a professional market maker may supply liquidity through several venues and methods, including bilateral quotes, order books, RFQ systems or inventory-based execution.</p>
+    </div>
+</section>
+
+<section class="cex-section-panel" id="providers">
+    <h2>04 · Liquidity providers and capital in pools</h2>
+    <p>A <strong>liquidity provider (LP)</strong> is a participant who makes assets available to a trading mechanism. In an automated market maker, an LP deposits tokens into a smart-contract pool so that traders can swap against the pool's reserves. The LP may receive a share of trading fees under the protocol's rules.</p>
+    <p>In a simple two-asset pool, the deposited assets form reserves. A swap changes those reserves, and the protocol's pricing rule determines the exchange rate. Unlike a traditional order book, the pool does not wait for a specific resting limit order at each price. The available pool liquidity is used according to the smart contract's design.</p>
+    <h3>Full-range and concentrated liquidity</h3>
+    <p>Some pool designs distribute liquidity across a broad range of possible prices. Concentrated-liquidity designs allow LPs to allocate capital to a selected price interval. Concentration can make capital more efficient while the market price remains inside the chosen range. If the price moves outside it, that position may no longer be active for swaps until the price returns or the LP changes the position.</p>
+    <h3>LP compensation and risk</h3>
+    <ul>
+        <li><strong>Trading fees:</strong> fees may accrue to eligible positions according to pool rules and the amount of liquidity active during swaps.</li>
+        <li><strong>Price exposure:</strong> the value and composition of deposited assets can change as the market price moves.</li>
+        <li><strong>Impermanent loss:</strong> the value of a pool position can underperform simply holding the deposited assets, relative to a chosen comparison point. The result depends on the pool model and price movement; it is not necessarily reversed or eliminated.</li>
+        <li><strong>Range-management risk:</strong> concentrated positions may become inactive when price leaves their selected interval.</li>
+        <li><strong>Protocol risk:</strong> smart-contract defects, governance changes, oracle dependencies or other design-specific risks may affect funds.</li>
+    </ul>
+    <p>Providing liquidity is therefore not equivalent to earning a fixed deposit rate. Fees are variable, losses are possible, and a position's outcome depends on market movement, pool design, activity and costs.</p>
+    <div class="exchange-note">
+        <h3>Market maker versus LP</h3>
+        <p>The terms overlap in some contexts but describe different roles. A market maker actively manages quotes, inventory and execution risk. An LP supplies capital to a pool or other liquidity mechanism. Some firms do both; a passive pool depositor is not automatically a professional market maker, and a market maker does not have to use an AMM pool.</p>
+    </div>
+</section>
+
+<section class="cex-section-panel" id="depth">
+    <h2>05 · Depth, resilience and executable liquidity</h2>
+    <p><strong>Market depth</strong> describes the amount of trading interest available at different prices or within a defined distance from a reference price. In an order-book venue, depth is often observed through the quantities displayed at successive price levels. In an AMM, liquidity is represented differently: it depends on pool reserves, the pricing curve and, in concentrated-liquidity systems, the positions active around the current price.</p>
+    <p>Depth is not the same as total value locked (TVL). TVL may describe the total value deposited in a protocol or group of contracts, but not all of that capital is necessarily available for a particular trading pair, at the current price, on the relevant chain or within a narrow execution range.</p>
+    <h3>Visible depth and executable depth</h3>
+    <p>A snapshot of displayed or on-chain liquidity is only a view at a particular time. Orders can be cancelled, pool states can change, and other transactions may execute before a trade reaches settlement. A quote may also depend on eligibility rules, fees, token transfer behaviour, network conditions or access permissions. The amount that appears available is therefore not always the amount that can ultimately be executed at the expected price.</p>
+    <h3>Resilience and replenishment</h3>
+    <p>After a large trade consumes available interest, new orders or liquidity may enter, or existing participants may reprice. A resilient market tends to restore depth and more balanced trading conditions. A market with little replenishment may remain thin, with a lasting price displacement or wide spreads.</p>
+    <p>For meaningful comparison, depth should be measured at consistent price bands and trade sizes, with the timestamp, venue, trading pair and data method recorded. A single screenshot or one headline volume figure cannot establish the full liquidity profile.</p>
+</section>
+
+<section class="cex-section-panel" id="costs">
+    <h2>06 · Spread, price impact and slippage</h2>
+    <p>These terms describe different components of trading cost and should not be used interchangeably.</p>
+    <div class="exchange-scroll"><table class="exchange-table">
+        <thead><tr><th>Term</th><th>Meaning</th><th>Core question</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Spread</strong></td><td>The difference between the best available buying and selling quotes, or the relevant quoted prices in a venue.</td><td>What is the quoted cost of crossing from one side to the other?</td></tr>
+            <tr><td><strong>Price impact</strong></td><td>The price movement caused by the size of the trade interacting with available liquidity.</td><td>How much does this trade itself move the execution price?</td></tr>
+            <tr><td><strong>Slippage</strong></td><td>The difference between an expected or quoted execution and the actual execution result. The exact reference point depends on the interface or measurement method.</td><td>How did the final result differ from the estimate or submitted expectation?</td></tr>
+        </tbody>
+    </table></div>
+    <p>In an AMM interface, price impact commonly refers to the expected effect of the trade on the pool price based on the current pool state. Slippage can also arise because the state changes while a transaction is pending: other swaps, block ordering, network delays or changing liquidity may affect the eventual execution. Terminology can vary between platforms, so a researcher should check how each interface defines its displayed estimate.</p>
+    <h3>Why trade size matters</h3>
+    <p>A small trade may fit within the liquidity available near the current price. A larger trade may consume more levels of an order book or move further along an AMM pricing curve. The average execution price can therefore become less favourable as the order size grows relative to available liquidity.</p>
+    <h3>Fees are a separate component</h3>
+    <p>Trading fees, pool fees, protocol fees, network gas and any aggregator or intermediary charges should be recorded separately from spread, price impact and slippage. A route with a better quoted exchange rate can still produce a worse all-in result if it requires more expensive transactions or additional steps.</p>
+</section>
+
+<section class="cex-section-panel" id="amm">
+    <h2>07 · How AMM liquidity responds to a trade</h2>
+    <p>A common introductory model for an automated market maker is the constant-product pool, often represented as <strong>x × y = k</strong>. Here, x and y are the quantities of two assets held in the pool, and k is the invariant under the simplified model. A trade changes the reserves while the contract applies its swap rules and fees.</p>
+    <p>Suppose a hypothetical pool initially contains 100 ETH and 300,000 USDC. Ignoring fees and other market activity, the reserve ratio implies an initial spot price of 3,000 USDC per ETH. A trader adds 10 ETH to the pool. Under the constant-product calculation, the USDC reserve becomes approximately 272,727.27 USDC, so the trader receives approximately 27,272.73 USDC.</p>
+    <div class="exchange-note">
+        <h3>Illustrative calculation — not a live quote</h3>
+        <p>Initial reserves: 100 ETH × 300,000 USDC = 30,000,000.</p>
+        <p>After adding 10 ETH: 110 ETH. New USDC reserve: 30,000,000 ÷ 110 ≈ 272,727.27 USDC.</p>
+        <p>USDC output: 300,000 − 272,727.27 ≈ 27,272.73 USDC.</p>
+        <p>Average execution price: 27,272.73 ÷ 10 ≈ 2,727.27 USDC per ETH.</p>
+        <p>The average execution price is below the initial spot price because the trade changes the pool's reserve ratio. This simplified example excludes swap fees, gas, rounding, external price changes and implementation-specific details.</p>
+    </div>
+    <p>The example shows why a pool's quoted spot price is not necessarily the average price for a sizeable swap. The trade interacts with the curve across its full size. Greater active liquidity around the relevant price generally reduces the price impact for a given trade size; thinner liquidity generally increases it.</p>
+    <p>Not every AMM uses the same curve. Stable-asset pools, weighted pools, concentrated-liquidity pools and other designs have different pricing and liquidity characteristics. The constant-product equation is a useful model, not a universal description of every decentralized exchange.</p>
+</section>
+
+<section class="cex-section-panel" id="venues">
+    <h2>08 · Liquidity across centralized and decentralized venues</h2>
+    <p>Digital-asset liquidity is distributed across centralized exchanges, decentralized exchanges, AMM pools, RFQ systems, professional market makers and, in some cases, private or internalized sources. Each mechanism exposes liquidity differently and has its own rules for quoting, access, fees and settlement.</p>
+    <div class="exchange-scroll"><table class="exchange-table">
+        <thead><tr><th>Mechanism</th><th>How liquidity is supplied</th><th>Research considerations</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Centralized order-book venue</strong></td><td>Resting orders from participants, including professional market makers.</td><td>Venue rules, visible depth, fee schedule, custody and counterparty arrangements.</td></tr>
+            <tr><td><strong>RFQ / dealer quote</strong></td><td>A liquidity provider responds to a request with a price and size, often bilaterally or through a platform.</td><td>Quote validity, size limits, counterparty, settlement and whether quotes are firm or indicative.</td></tr>
+            <tr><td><strong>AMM pool</strong></td><td>Assets committed to a smart-contract pool under a pricing function.</td><td>Active liquidity, pool curve, fees, smart-contract design and price exposure.</td></tr>
+            <tr><td><strong>Intent / solver system</strong></td><td>Solvers compete to fulfil a user's authorised trade conditions using accessible liquidity sources.</td><td>Competition rules, solver access, settlement constraints, execution guarantees and route transparency.</td></tr>
+        </tbody>
+    </table></div>
+    <p>Centralized and decentralized systems should not be reduced to a simple claim that one always has more liquidity. The result depends on the asset, pair, size, time, venue and access method. A centralized venue may have deep visible order books for a major pair, while a decentralized system may aggregate several pools or access inventory through solvers. A thinly traded asset can be illiquid in either environment.</p>
+    <p>Liquidity can also be fragmented across networks. A token represented on several chains may have separate pools and separate market conditions on each chain. Moving assets between those environments can introduce bridge, settlement and timing considerations. Cross-chain availability should not be treated as instantly interchangeable liquidity.</p>
+</section>
+
+<section class="cex-section-panel" id="aggregators">
+    <h2>09 · Liquidity aggregators and routing</h2>
+    <p>A <strong>liquidity aggregator</strong> searches across multiple liquidity sources or trading venues to identify a route for a requested transaction. In decentralized finance, a DEX aggregator may compare pools across protocols and versions. Other execution systems may compare exchange venues, dealer quotes or internal liquidity sources.</p>
+    <p>The aggregator does not necessarily own the assets being traded and does not automatically create new liquidity. Its role is to discover, compare and connect existing sources according to its supported venue list, routing logic and execution constraints.</p>
+    <h3>Direct, multi-hop and split routes</h3>
+    <ul>
+        <li><strong>Direct route:</strong> asset A is exchanged for asset B through one pool or venue.</li>
+        <li><strong>Multi-hop route:</strong> the trade passes through an intermediate asset, such as A → C → B, when the combined route is more favourable under the system's model.</li>
+        <li><strong>Split route:</strong> the trade is divided among several pools or paths so that no single source has to absorb the entire amount.</li>
+    </ul>
+    <p>Routing algorithms may compare expected output after pool fees and estimated network costs. They may apply pool eligibility rules, token restrictions, quote validation and transaction simulation. The best route is therefore not necessarily the one with the fewest hops or the highest headline output before costs.</p>
+    <h3>What an aggregator can and cannot do</h3>
+    <p>An aggregator can make fragmented liquidity easier to access and may improve execution for a particular trade. It cannot guarantee that every source is available, that quoted liquidity remains unchanged, or that a transaction will execute successfully. Its search is limited by supported venues, data quality, time, route complexity and the constraints of the underlying protocols.</p>
+    <p>Some systems split trades across several pools; others combine on-chain pools with RFQ quotes or professional market-maker inventory. These designs should be described precisely rather than grouped under one generic label.</p>
+</section>
+
+<section class="cex-section-panel" id="solvers">
+    <h2>10 · Intents, solvers and advanced execution</h2>
+    <p>An intent-based system separates the user's desired outcome from the detailed route used to achieve it. Instead of specifying every pool interaction, a user authorises a trade with conditions such as the assets, amount, recipient, validity period and acceptable minimum output or limit.</p>
+    <p><strong>Solvers</strong> are independent participants or systems that compete to propose a valid way to fulfil eligible intents. Depending on the protocol, a solver may use public AMM pools, private market-maker inventory, direct matches with other orders, or combinations of sources.</p>
+    <h3>Batch auctions and competition</h3>
+    <p>Some protocols group eligible intents into batches and run a competition among solvers. A solver proposes a solution, including the trades and liquidity interactions needed to satisfy selected orders. Protocol rules evaluate the solutions, select winners and enforce authorised order conditions during settlement. The exact auction design, scoring and admission rules are protocol-specific.</p>
+    <h3>Coincidence of Wants</h3>
+    <p>Two participants may want to exchange assets in opposite directions. If their amounts and authorised conditions are compatible, a solver may match some or all of their trades directly instead of sourcing that portion from an external pool. This is sometimes called Coincidence of Wants (CoW). It can reduce the need for external pool liquidity, although settlement, network and protocol costs may still apply, and any unmatched remainder may require another source.</p>
+    <p>Intent-based execution is not simply another name for a DEX aggregator. An aggregator commonly searches routes through available liquidity sources. A solver-based protocol may also match orders against one another, compete in an auction, use private inventory and settle according to protocol-specific rules. Some systems combine both approaches.</p>
+    <div class="exchange-note">
+        <h3>Research caution</h3>
+        <p>Claims such as “best execution”, “MEV protection” or “optimal routing” must be tied to the protocol's actual mechanism and documented guarantees. They should not be treated as universal outcomes. We must distinguish the protocol's design goals from independently demonstrated execution quality.</p>
+    </div>
+</section>
+
+<section class="cex-section-panel" id="worked-example">
+    <h2>11 · Worked example: comparing execution paths</h2>
+    <p>Consider a hypothetical swap of 100,000 units of Token A into Token B. Three sources are available: Pool One, Pool Two and a market maker quoting directly. The figures below are invented solely to demonstrate how a comparison should be structured; they are not market data or a recommendation.</p>
+    <div class="exchange-scroll"><table class="exchange-table">
+        <thead><tr><th>Candidate</th><th>Indicative output</th><th>Estimated network / execution cost</th><th>Important qualification</th></tr></thead>
+        <tbody>
+            <tr><td>Pool One only</td><td>98,400 B</td><td>Equivalent of 35 B</td><td>Single source; price impact rises with trade size.</td></tr>
+            <tr><td>Pool Two only</td><td>98,650 B</td><td>Equivalent of 55 B</td><td>Higher indicative output, but higher transaction cost.</td></tr>
+            <tr><td>Split across pools</td><td>98,900 B</td><td>Equivalent of 70 B</td><td>Combined estimate; depends on both pool states remaining usable.</td></tr>
+            <tr><td>Direct RFQ quote</td><td>98,820 B</td><td>Equivalent of 10 B</td><td>Quote size, firmness, expiry and counterparty terms must be checked.</td></tr>
+        </tbody>
+    </table></div>
+    <p>In this simplified comparison, the split route has the largest indicative token output, but after the stated costs the RFQ route may have the better estimated net result. A real comparison would also need to account for fees charged in different assets, gas estimation uncertainty, price movement, failed execution risk, quote expiry, partial fills and any additional platform charges.</p>
+    <p>The lesson is methodological: compare complete execution outcomes on a consistent basis. Do not select a route solely because it displays the highest pre-cost output, the shortest path or the largest pool TVL.</p>
+</section>
+
+<section class="cex-section-panel" id="risks">
+    <h2>12 · Fragmentation, concentration and liquidity risk</h2>
+    <h3>Fragmentation</h3>
+    <p>Liquidity may be spread across venues, chains, trading pairs, pool versions and private quoting networks. Fragmentation can make it harder to observe the full market and may increase the work required to find a good execution path. Aggregators can reduce some search costs, but cannot eliminate differences in access, settlement or market state.</p>
+    <h3>Concentration</h3>
+    <p>A market may appear active while relying heavily on a small number of providers, pools or venues. If one large provider withdraws, changes its risk limits or loses connectivity, available liquidity can decline quickly. Concentration analysis should therefore examine who supplies liquidity, how much each source contributes and whether alternatives are genuinely independent.</p>
+    <h3>Liquidity withdrawal and market stress</h3>
+    <p>During volatility, market makers may reduce quote sizes or widen spreads, while LPs may experience changing asset composition or inactive price ranges. A route that appeared attractive moments earlier may become unavailable or expensive. Liquidity is dynamic, not a permanent property of a token or protocol.</p>
+    <h3>Technical and settlement risks</h3>
+    <ul>
+        <li><strong>Smart-contract risk:</strong> defects or unexpected interactions can affect pools, routers or settlement contracts.</li>
+        <li><strong>Oracle and reference-price risk:</strong> systems that depend on external prices may be affected by stale or manipulated inputs, depending on their design.</li>
+        <li><strong>MEV and transaction ordering:</strong> public transaction flow and block construction can affect the execution of on-chain swaps.</li>
+        <li><strong>Bridge and cross-chain risk:</strong> liquidity on another network may require a separate transfer process and introduce additional dependencies.</li>
+        <li><strong>Counterparty and operational risk:</strong> centralized venues and bilateral providers introduce legal, custody, credit, technology and settlement considerations.</li>
+    </ul>
+    <p>No single metric captures all of these risks. Liquidity analysis should be combined with protocol, venue, operational and legal research.</p>
+</section>
+
+<section class="cex-section-panel" id="evaluation">
+    <h2>13 · A framework for evaluating liquidity</h2>
+    <p>The following checklist provides a repeatable method for examining a market, venue, pool or aggregator. It is a research framework, not a trading instruction.</p>
+    <ol>
+        <li><strong>Define the market:</strong> identify the exact asset pair, network, venue, instrument and observation period.</li>
+        <li><strong>Define the trade:</strong> specify direction and notional size. Liquidity that is sufficient for a small trade may be inadequate for a larger one.</li>
+        <li><strong>Measure quoted conditions:</strong> record spread, displayed depth or relevant pool liquidity, with the timestamp and data source.</li>
+        <li><strong>Estimate execution:</strong> compare the expected average price and output for the same trade size across candidate sources.</li>
+        <li><strong>Separate costs:</strong> list trading fees, pool fees, protocol fees, network costs and any intermediary charges independently.</li>
+        <li><strong>Check route assumptions:</strong> identify eligible pools, intermediate assets, split paths, quote expiry and simulation or validation steps.</li>
+        <li><strong>Examine resilience:</strong> where historical data exists, study how depth, spreads and execution costs behave during volatility and after large trades.</li>
+        <li><strong>Assess concentration:</strong> identify dependence on a small number of providers, pools, venues or networks.</li>
+        <li><strong>Review risk controls:</strong> examine slippage limits, transaction deadlines, failure handling, smart-contract audits and settlement rules.</li>
+        <li><strong>Record limitations:</strong> state what cannot be verified, what is only an estimate and which claims originate from the provider itself.</li>
+    </ol>
+    <div class="exchange-note">
+        <h3>Crypto ATLAS research standard</h3>
+        <p>Every numerical comparison should identify whether it is a live observation, historical measurement, protocol example or hypothetical calculation. We will not present a provider's marketing claim as independently verified performance. Where data is unavailable, the limitation will be stated openly.</p>
+    </div>
+</section>
+
+<section class="cex-section-panel" id="takeaways">
+    <h2>14 · Key takeaways</h2>
+    <ul>
+        <li>Liquidity is the capacity to trade with reasonable speed and limited price disruption; it has several dimensions.</li>
+        <li>Trading volume and TVL are not sufficient on their own to establish executable liquidity.</li>
+        <li>Market makers provide immediacy by quoting and managing inventory risk; their activity is not risk-free or guaranteed to be profitable.</li>
+        <li>Liquidity providers commit capital to mechanisms such as AMM pools and receive compensation according to pool rules and activity.</li>
+        <li>Market makers and LPs are overlapping but distinct roles.</li>
+        <li>Depth depends on the venue's structure and the price range being examined. Visible or deposited liquidity may not all be executable for a particular trade.</li>
+        <li>Spread, price impact and slippage describe different aspects of execution cost.</li>
+        <li>AMM trades change pool reserves and therefore the price along the pool's pricing curve.</li>
+        <li>Aggregators search across available sources and may use direct, multi-hop or split routes; they do not guarantee the best possible execution.</li>
+        <li>Solvers can add order matching, auctions and private inventory to the execution process, depending on protocol design.</li>
+        <li>Liquidity is fragmented, dynamic and exposed to market, technical, operational and counterparty risks.</li>
+        <li>A sound comparison measures the complete trade outcome, including costs and limitations, rather than relying on one headline metric.</li>
+    </ul>
+    <div class="exchange-note">
+        <h3>Central idea</h3>
+        <p>Liquidity is not simply sitting in one place waiting to be used. It is supplied by participants and protocols, distributed across markets, exposed to changing risk, and accessed through execution systems. Understanding a trade therefore requires following both the source of liquidity and the route through which the trade reaches it.</p>
+    </div>
+</section>
+
+<section class="cex-section-panel" id="glossary">
+    <h2>15 · Glossary</h2>
+    <p><strong>AMM (automated market maker):</strong> a trading mechanism that uses a formula or other algorithm to price swaps against available reserves or liquidity positions.</p>
+    <p><strong>Aggregator:</strong> a system that searches across multiple liquidity sources or venues to construct an execution route.</p>
+    <p><strong>Batch auction:</strong> a mechanism that groups eligible orders and evaluates proposed executions within a defined auction process.</p>
+    <p><strong>Concentrated liquidity:</strong> liquidity allocated to a selected price interval rather than spread across the full possible price range.</p>
+    <p><strong>Coincidence of Wants (CoW):</strong> a situation in which participants have compatible opposite trading needs and can exchange assets directly.</p>
+    <p><strong>Depth:</strong> the amount of liquidity available at or within specified price levels or ranges.</p>
+    <p><strong>Immediacy:</strong> the ability to execute a trade without waiting for a future counterparty.</p>
+    <p><strong>Impermanent loss:</strong> the relative underperformance of an LP position compared with holding the deposited assets, under a defined comparison, due to changes in their relative prices.</p>
+    <p><strong>Inventory risk:</strong> the risk that assets held by a liquidity provider or market maker change in value before the position is offset or hedged.</p>
+    <p><strong>Liquidity provider (LP):</strong> a participant that supplies assets or capital to a liquidity mechanism.</p>
+    <p><strong>Market impact / price impact:</strong> the change in price attributable to the size of a trade interacting with available liquidity.</p>
+    <p><strong>Market maker:</strong> a participant or firm that provides buy and sell quotations and manages the associated inventory and execution risks.</p>
+    <p><strong>Multi-hop route:</strong> an execution path that exchanges through one or more intermediate assets or pools.</p>
+    <p><strong>RFQ (request for quote):</strong> a process in which a participant requests a price and size from one or more liquidity providers.</p>
+    <p><strong>Resilience:</strong> the ability of market liquidity and price conditions to recover after a trade or temporary disturbance.</p>
+    <p><strong>Routing:</strong> the process of selecting the venue, pool or sequence of liquidity sources used to execute a trade.</p>
+    <p><strong>Slippage:</strong> the difference between an expected or quoted execution and the actual result, as defined by the relevant platform or measurement method.</p>
+    <p><strong>Solver:</strong> a participant or system that proposes how to fulfil an authorised trade intent under a protocol's rules.</p>
+    <p><strong>Spread:</strong> the difference between relevant buying and selling quotes.</p>
+    <p><strong>TVL (total value locked):</strong> an aggregate measure of value deposited in a protocol or set of contracts; it does not by itself measure executable liquidity for a specific trade.</p>
+</section>
+
+<section class="cex-section-panel exchange-sources" id="sources">
+    <h2>16 · Sources and further reading</h2>
+    <p>The sources below include official educational materials and protocol documentation. Protocol documents explain the design of a particular system and should not be generalised to every market. The research uses them to support specific mechanisms, not to endorse a platform.</p>
+    <ul>
+        <li><a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/market-makers" target="_blank" rel="noopener noreferrer">U.S. SEC, Investor.gov — Market Makers</a>. General definition of a market maker in securities markets.</li>
+        <li><a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/liquidity-or-marketability" target="_blank" rel="noopener noreferrer">U.S. SEC, Investor.gov — Liquidity (or Marketability)</a>. General liquidity concept and price-impact context.</li>
+        <li><a href="https://www.cmegroup.com/education/courses/trading-and-analysis/market-makers-vs-market-takers" target="_blank" rel="noopener noreferrer">CME Group — Market Makers vs. Market Takers</a>. Educational explanation of liquidity provision, immediacy and inventory exposure.</li>
+        <li><a href="https://www.cmegroup.com/education/courses/introduction-to-equity-index-products/the-importance-of-depth-volume" target="_blank" rel="noopener noreferrer">CME Group — The Importance of Depth (Volume)</a>. Why depth matters for large trades and price impact.</li>
+        <li><a href="https://www.cmegroup.com/articles/2025/reassessing-liquidity-beyond-order-book-depth.hideRightRail.hideHeader.hideSubnav.hideFooter.hideAddThisExt.html" target="_blank" rel="noopener noreferrer">CME Group — Reassessing Liquidity: Beyond Order Book Depth</a>. Discussion of liquidity measures beyond a static depth snapshot.</li>
+        <li><a href="https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works" target="_blank" rel="noopener noreferrer">Uniswap Developers — How Uniswap Works</a>. AMM pools, reserve-based pricing, liquidity provision and concentrated liquidity.</li>
+        <li><a href="https://developers.uniswap.org/docs/liquidity/overview" target="_blank" rel="noopener noreferrer">Uniswap Developers — Liquidity Overview</a>. Liquidity provisioning and UniswapX filling as distinct participation models.</li>
+        <li><a href="https://developers.uniswap.org/docs/get-started/concepts/traders/swaps" target="_blank" rel="noopener noreferrer">Uniswap Developers — Understanding Swaps</a>. Price impact and swap execution concepts.</li>
+        <li><a href="https://support.uniswap.org/hc/en-us/articles/46932289118733-How-does-routing-work" target="_blank" rel="noopener noreferrer">Uniswap Labs — How Does Routing Work?</a>. Direct, multi-hop and split routes, network costs and simulation.</li>
+        <li><a href="https://docs.cow.fi/cow-protocol" target="_blank" rel="noopener noreferrer">CoW Protocol — Protocol Documentation</a>. Intents, solver competition, external liquidity and on-chain settlement.</li>
+        <li><a href="https://docs.cow.fi/cow-protocol/concepts/introduction/solvers" target="_blank" rel="noopener noreferrer">CoW Protocol — Solvers</a>. Solver roles and the batch-auction process.</li>
+        <li><a href="https://docs.cow.fi/cow-protocol/concepts/how-it-works/coincidence-of-wants" target="_blank" rel="noopener noreferrer">CoW Protocol — Coincidence of Wants</a>. Direct matching of compatible orders and the role of external liquidity for unmatched amounts.</li>
+        <li><a href="https://help.1inch.com/en/articles/16881469-understanding-partial-fills-and-split-routes-in-your-swap" target="_blank" rel="noopener noreferrer">1inch Help Center — Understanding Partial Fills and Split Routes</a>. Practical explanation of split execution across liquidity sources.</li>
+    </ul>
+    <p>Source links and technical descriptions should be checked again before final publication. Where a source describes a protocol-specific implementation, the article identifies it as an example rather than a universal market rule.</p>
+</section>
+
+<footer class="cex-section-panel cex-brand-footer">
+    <p><strong>CRYPTO ATLAS · EXCHANGE CONTINENT</strong></p>
+    <p>Previous study: <a href="order-books-market-microstructure.html">03 · Order Books &amp; Market Microstructure</a></p>
+    <p>Research overview: <a href="exchange-continent-overview.html">How Digital Asset Markets Are Organised</a></p>
+    <p>Research territory: <a href="exchange-continent.html">Exchange Continent</a></p>
+    <p>This study examines the economic supply, distribution and routing of liquidity. It complements the preceding research on order-book mechanics rather than repeating it.</p>
+</footer>
+</div>
+</main>
+</body>
+</html>
