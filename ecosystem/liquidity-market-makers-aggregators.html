@@ -89,10 +89,6 @@
     <h2>01 · Scope: liquidity as an economic resource</h2>
     <p>Every market needs a way for participants with different intentions to exchange assets. Some participants want to trade immediately. Others are willing to wait, quote prices, commit capital or make their assets available to a trading mechanism. The interaction between this demand for execution and the supply of tradable assets is the economic subject of market liquidity.</p>
     <p>This study begins where the previous order-book research ends. <strong>Order Books &amp; Market Microstructure</strong> explains how trading interest is represented, ranked and matched under venue rules. Here, the focus is different: who supplies the resources that make execution possible, how much liquidity is genuinely available, what it costs to access, and how a trade can be routed across several sources.</p>
-    <div class="exchange-note">
-        <h3>Boundary between the studies</h3>
-        <p>We will refer to bids, asks, spreads and order books when needed, but will not repeat the detailed mechanics of order types, matching engines or execution priority. Those subjects belong to the preceding study. This article investigates the economics and architecture of liquidity around those mechanisms.</p>
-    </div>
     <p>The term <strong>liquidity</strong> is used in several contexts. It may describe how readily an asset can be exchanged, the quantity available at a particular price, capital deposited in a pool, or the capacity of a venue to absorb a trade. These meanings are related, but they are not interchangeable. A careful analysis must state which one it measures.</p>
 </section>
 
@@ -240,10 +236,8 @@
     <h3>Coincidence of Wants</h3>
     <p>Two participants may want to exchange assets in opposite directions. If their amounts and authorised conditions are compatible, a solver may match some or all of their trades directly instead of sourcing that portion from an external pool. This is sometimes called Coincidence of Wants (CoW). It can reduce the need for external pool liquidity, although settlement, network and protocol costs may still apply, and any unmatched remainder may require another source.</p>
     <p>Intent-based execution is not simply another name for a DEX aggregator. An aggregator commonly searches routes through available liquidity sources. A solver-based protocol may also match orders against one another, compete in an auction, use private inventory and settle according to protocol-specific rules. Some systems combine both approaches.</p>
-    <div class="exchange-note">
-        <h3>Research caution</h3>
-        <p>Claims such as “best execution”, “MEV protection” or “optimal routing” must be tied to the protocol's actual mechanism and documented guarantees. They should not be treated as universal outcomes. We must distinguish the protocol's design goals from independently demonstrated execution quality.</p>
-    </div>
+    <h3>Evaluating execution claims</h3>
+    <p>Terms such as “best execution”, “MEV protection” and “optimal routing” describe claims or design objectives, not guaranteed outcomes. Their meaning depends on the protocol's documented mechanisms and guarantees; actual execution quality must be assessed using observable results.</p>
 </section>
 
 <section class="cex-section-panel" id="worked-example">
@@ -296,10 +290,6 @@
         <li><strong>Review risk controls:</strong> examine slippage limits, transaction deadlines, failure handling, smart-contract audits and settlement rules.</li>
         <li><strong>Record limitations:</strong> state what cannot be verified, what is only an estimate and which claims originate from the provider itself.</li>
     </ol>
-    <div class="exchange-note">
-        <h3>Crypto ATLAS research standard</h3>
-        <p>Every numerical comparison should identify whether it is a live observation, historical measurement, protocol example or hypothetical calculation. We will not present a provider's marketing claim as independently verified performance. Where data is unavailable, the limitation will be stated openly.</p>
-    </div>
 </section>
 
 <section class="cex-section-panel" id="takeaways">
@@ -366,7 +356,6 @@
         <li><a href="https://docs.cow.fi/cow-protocol/concepts/how-it-works/coincidence-of-wants" target="_blank" rel="noopener noreferrer">CoW Protocol — Coincidence of Wants</a>. Direct matching of compatible orders and the role of external liquidity for unmatched amounts.</li>
         <li><a href="https://help.1inch.com/en/articles/16881469-understanding-partial-fills-and-split-routes-in-your-swap" target="_blank" rel="noopener noreferrer">1inch Help Center — Understanding Partial Fills and Split Routes</a>. Practical explanation of split execution across liquidity sources.</li>
     </ul>
-    <p>Source links and technical descriptions should be checked again before final publication. Where a source describes a protocol-specific implementation, the article identifies it as an example rather than a universal market rule.</p>
 </section>
 
 <footer class="cex-section-panel cex-brand-footer">
