@@ -1,5 +1,15 @@
 [
   {
+    "title": "EthBench: how well does AI understand Ethereum?",
+    "url": "https://blog.ethereum.org/en/2026/12/23/ethbench",
+    "published_at": "Wed, 23 Dec 2026 00:00:00 GMT",
+    "description": "Today, we are sharing the first release of EthBench, a research benchmark designed to measure how well AI systems understand Ethereum. The initial suite measures how well coding agents implement new Ethereum protocol specifications in clients. AI is here, and the ability to contribute to and build upon Ethereum...",
+    "category": "Research & Development",
+    "image": "https://storage.googleapis.com/ethereum-hackmd/upload_90f3967f6315d2003af111659a89045c.png",
+    "source": "Ethereum Foundation",
+    "source_url": "https://blog.ethereum.org/en/feed.xml"
+  },
+  {
     "title": "Introducing the Ethereum Kernel",
     "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
     "published_at": "Wed, 09 Dec 2026 00:00:00 GMT",
@@ -186,16 +196,6 @@
     "description": "better.codes, an open autoresearch challenge built by the Ethereum Foundation Formal Verification team in collaboration with Yukon and zkSecurity, is now live. better.codes takes a self-contained problem from the Proximity Prize research, formalized in Lean, and puts its soundness bound on a public leaderboard that anyone can push forward....",
     "category": "Research & Development",
     "image": "",
-    "source": "Ethereum Foundation",
-    "source_url": "https://blog.ethereum.org/en/feed.xml"
-  },
-  {
-    "title": "Allocation Update - Q2 2026",
-    "url": "https://blog.ethereum.org/en/2026/08/18/allocation-q2-26",
-    "published_at": "Tue, 18 Aug 2026 00:00:00 GMT",
-    "description": "Q2 2026 carried forward our focus on advancing Ethereum’s resilience and capabilities, supporting key work in zero-knowledge proofs, client diversity, formal verification, and open-source tooling. See the list below of the projects and ecosystem efforts supported this quarter as builders build and strengthen the network. Explore the full list...",
-    "category": "Ecosystem Support Program",
-    "image": "https://storage.googleapis.com/ethereum-hackmd/upload_fd63dc334e72e1c2885cb7969adc1faf.jpg",
     "source": "Ethereum Foundation",
     "source_url": "https://blog.ethereum.org/en/feed.xml"
   }
